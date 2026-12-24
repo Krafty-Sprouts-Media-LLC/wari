@@ -1,0 +1,62 @@
+{
+    "manifest": 1,
+    "code": "wari",
+    "name": "Wari",
+    "version": "0.1.0",
+    "description": "A calm magazine theme for home and everyday life, with a side menu that stays in view.",
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/wari",
+    "license": "MIT",
+    "requires": { "teme": ">=1.23.0 <2.0" },
+    "title_separator": "|",
+    "per_page": 12,
+    "breadcrumbs": true,
+    "layout": { "content": 700, "wide": 700, "full": null },
+    "images": {
+        "content": "(min-width: 48rem) 700px, 100vw",
+        "wide": "(min-width: 48rem) 700px, 100vw",
+        "feature": "(min-width: 48rem) 700px, 100vw",
+        "card": "(min-width: 60rem) 30vw, (min-width: 40rem) 45vw, 112px",
+        "thumb": "80px",
+        "avatar": "64px",
+        "logo": "240px"
+    },
+    "fonts": [
+        { "family": "Newsreader", "file": "fonts/newsreader-latin-opsz-normal.woff2", "weight": "400 700", "style": "normal", "preload": true, "face": false }
+    ],
+    "tokens": {
+        "base": "#ffffff",
+        "contrast": "#1f211c",
+        "muted": "#5f625b",
+        "rule": "#e2e3de",
+        "accent": "#586b38",
+        "on-accent": "#ffffff",
+        "font-heading": "Newsreader, Georgia, serif",
+        "font-body": "Newsreader, Georgia, serif",
+        "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "navigations": {
+        "primary": "Side menu: your sections",
+        "network": "Publisher line: your sister sites",
+        "footer": "Footer: pages such as About and Contact",
+        "social": "Follow icons"
+    },
+    "regions": {
+        "beside": { "label": "Beside the article, such as most read", "max": 3 },
+        "after-content": { "label": "After the article", "max": 5 },
+        "ad-top": { "label": "Top of every page", "group": "Ad placements", "size": "728x90", "max": 3 },
+        "ad-beside": { "label": "Beside the article, computers only", "group": "Ad placements", "size": "300x600", "minWidth": 1191, "max": 3 }
+    },
+    "settings": [
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },
+        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false }
+    ],
+    "assets": {
+        "manifest": "public/build/manifest.json",
+        "entries": ["assets/css/theme.css", "assets/js/theme.js"]
+    },
+    "composers": [],
+    "cards": { "replaces": [] },
+    "speculation": true
+}

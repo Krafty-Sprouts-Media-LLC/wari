@@ -1,0 +1,62 @@
+<?php
+
+// balafama wearing Wari, to look at while building: node tests/browser/preview.mjs starts it. Read-only and GET only.
+// The active theme, the menus and the made-up regions are set in this process's memory, never saved, and the page
+// cache is off. ?bare leaves the made-up regions out.
+// The way in is Livery's. It uses Teme's own classes, so a Teme update may break it. It never ships.
+$root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
+$theme = dirname(__DIR__, 2);
+$path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' || str_contains($path, '..')) {
+    http_response_code(405);
+
+    return;
+}
+$file = match (true) {
+    str_starts_with($path, '/themes/wari/') => $theme.'/public/'.substr($path, 13),
+    str_starts_with($path, '/storage/') => $root.'/storage/app/public/'.substr($path, 9),
+    default => $root.'/public'.$path,
+};
+if ($path !== '/' && is_file($file) && ! str_ends_with($file, '.php')) {
+    $types = ['css' => 'text/css', 'js' => 'text/javascript', 'woff2' => 'font/woff2', 'webp' => 'image/webp', 'avif' => 'image/avif', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg'];
+    header('Content-Type: '.($types[pathinfo($file, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
+    readfile($file);
+
+    return;
+}
+foreach (['TEME_THEME_PATHS' => $theme, 'PAGE_CACHE_ENABLED' => 'false', 'APP_URL' => 'http://'.$_SERVER['HTTP_HOST']] as $key => $value) {
+    putenv("$key=$value");
+    $_ENV[$key] = $_SERVER[$key] = $value;
+}
+chdir($root.'/public');
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = $root.'/public/index.php';
+define('LARAVEL_START', microtime(true));
+require $root.'/vendor/autoload.php';
+$app = require $root.'/bootstrap/app.php';
+$app->booted(function ($app): void {
+    $app->resolving(App\Domain\Themes\ActiveTheme::class, function ($active) use ($app): void {
+        $wari = $app->make(App\Domain\Themes\ThemeRegistry::class)->find('wari');
+        (fn () => [$this->read, $this->theme] = [true, $wari])->call($active);
+        (fn () => $this->point())->call($active);
+    });
+    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
+        $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => false, 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n === 'none' ? null : $n, 'children' => $c];
+        $slots = [
+            'primary' => ['label' => 'p', 'tree' => [$link('Beauty+Style', '/category/beauty/'), $link('Celebrations', '/category/celebrations/'), $link('Food+Drink', '/category/food/'), $link('Health', '/category/health/', [$link('Conditions', '/category/conditions/'), $link('News', '/category/news/')]), $link('House & Home', '/category/home/'), $link('Life', '/category/lifestyle/'), $link('Machine+Tools', '/category/tools/')]],
+            'network' => ['label' => 'n', 'tree' => [$link('Animal of Things', 'https://example.com/1', [], 'none'), $link('Inquiral', 'https://example.com/2', [], 'none'), $link('Plantnimals', 'https://example.com/3', [], 'none')]],
+            'footer' => ['label' => 'f', 'tree' => [$link('About us', '/about/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/')]],
+            'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', [], 'facebook'), $link('X', 'https://x.com/example', [], 'x'), $link('Pinterest', 'https://www.pinterest.com/example/', [], 'none')]],
+        ];
+        (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
+        if (isset($_GET['bare'])) {
+            return;
+        }
+        $titles = ['Health Benefits of Unripe Plantain', 'What Is Sulphur Intolerance?', 'How to Get Coffee Stains Out of Carpet', '12 Types of Grass for the Perfect Lawn', 'What to Serve with Lobster'];
+        $list = '<section class="list"><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
+        $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
+        $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside' => $region('<span>300 x 600</span>')];
+        (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
+    });
+});
+$app->handleRequest(Illuminate\Http\Request::capture());

@@ -1,0 +1,8 @@
+{
+    "name": "krafty-sprouts/wari",
+    "description": "Wari, a calm magazine theme for Teme, for home and everyday life",
+    "type": "teme-theme",
+    "license": "MIT",
+    "authors": [{ "name": "Krafty Sprouts Media, LLC", "homepage": "https://kraftysprouts.com" }],
+    "require": { "php": "^8.4" }
+}

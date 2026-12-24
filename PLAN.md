@@ -9,8 +9,8 @@ What is done, what is next, and what the owner decided.
 | Stage | What | State |
 |---|---|---|
 | 0 | The design, the name, the repository and these documents | Done, 24/12/2026 |
-| 1 | The frame of every page (side menu, top line, footer, header ad) and the article page | Next |
-| 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | |
+| 1 | The frame of every page (side menu, top line, footer, header ad) and the article page | Done, 24/12/2026 |
+| 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | Next |
 | 3 | Section, writer, search, plain page and "page not found" | |
 | 4 | Comments, password pages, error pages and the theme's settings | |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
@@ -50,6 +50,13 @@ The design in `design/` is what the owner approved. These are the choices behind
 
 ## Open
 
-- **The menu font.** The design uses DM Sans, which has to be added to the theme. Manrope, a close match, is already in Egberipiribo and can stand in.
-- **Section icons.** The design gives each section an icon. A Teme menu link has no icon of its own, so stage 1 has to settle how one is chosen.
-- **The date in the top line.** Teme keeps saved copies of pages, so a date written by the server can go stale. The reader's browser should write it.
+- **The menu font.** The design uses DM Sans. The theme uses Manrope, a close match, until the owner says yes to adding DM Sans.
+
+## Settled while building
+
+- **Section icons** are chosen from the words in a section's name: "Food+Drink" gets a fork and knife. A name with no match gets a plain page. See `FINDINGS.md`.
+- **The date** is written by the reader's browser, because Teme keeps saved copies of pages.
+- **The section's name over an article's title** is left out. The trail above it, Home / House & Home, already says it.
+- **Topics in the side menu** show under a section while the reader is in it, when the menu has them.
+- **On phones, what stands beside an article** comes after it, so the most read isn't lost. The ad there is for computers only.
+- **"Advertisement"** is written over each ad.

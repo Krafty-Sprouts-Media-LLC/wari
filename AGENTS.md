@@ -14,6 +14,14 @@ A magazine theme for Teme (`krafty-sprouts/wari`, code `wari`), designed for hom
 |---|---|
 | `PLAN.md` | The stages, the owner's decisions and the open questions |
 | `CHANGELOG.md` | What changed, for the people who run a site |
+| `FINDINGS.md` | Teme's gaps, and what Wari does meanwhile |
+| `teme-theme.json` | The manifest: menus, regions, settings, version |
+| `views/layouts/base.blade.php` | Every page's frame |
+| `views/templates/` | One file for each kind of page |
+| `views/partials/` | The pieces. Each opens with a comment saying what it is given |
+| `assets/css/theme.css`, `assets/js/theme.js` | The sources |
+| `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
+| `tests/` | The checks, below |
 | `design/` | The approved design as working pages. Open `design/index.html` in a browser. **Not in the repository:** it holds a site's own articles, so git ignores it |
 
 In `design/`, `astra.css` is an unchanged copy of the Astra prototype the design started from, `hq.css` is everything changed since, `hq.js` is the behaviour and `stories.js` is the sample content. To see how the article page treats a picture, add `?cover=portrait`, `square`, `small` or `none` to `article.html`; `index.html?noimage` leaves some pictures out.
@@ -32,7 +40,21 @@ In `design/`, `astra.css` is an unchanged copy of the Astra prototype the design
 10. **Never run Teme's tests on balafama.** They empty its database.
 11. **A release waits for the owner's yes, every time.**
 
-A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never worked around in silence.
+A gap in Teme goes on temecms/teme's issues and into `FINDINGS.md`, never worked around in silence.
+
+## Change and check it
+
+```bash
+node build.mjs                      # after any change to assets/
+node tests/version.mjs              # one version, within Teme's budgets
+node tests/browser/preview.mjs      # balafama wearing Wari, at http://127.0.0.1:8198/. Ctrl+C stops it
+```
+
+The preview is read-only: it wears Wari, with made-up menus and ads, in its own memory only. Add `?bare` to an address to leave out the made-up regions. Balafama's own theme is never changed.
+
+And from `balafama/`, while Wari isn't in its `.env`: `TEME_THEME_PATHS=workshop/themes/wari php artisan teme:theme:check wari`.
+
+Look at the changed pages yourself, on a phone and a computer: an article with a wide picture, a square one, a small one and none.
 
 ## Talking to the owner
 
