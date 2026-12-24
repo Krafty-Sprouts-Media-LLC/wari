@@ -2,9 +2,7 @@
 
 A calm magazine theme for [Teme](https://github.com/temecms/teme), for sites about home and everyday life.
 
-It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
-
-> **Not released yet.** Version 0.1.0 is ready and waits for its release. [PLAN.md](PLAN.md) says what is done and what is next.
+It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site can use it.
 
 ![The front page: a lead story with the editor's picks beside it, then a block for a section](screenshots/front.png)
 
