@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+node_modules/
+vendor/
+public/hot
+# The approved design. It holds a site's own articles, writers and pictures, so it stays out of this public repository.
+/design/
