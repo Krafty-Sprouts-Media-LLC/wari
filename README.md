@@ -70,7 +70,7 @@ Give a block the same name as its section, such as House & Home, and it gets a l
 
 ## Colours and type
 
-White pages, near-black text and an olive green accent. Headlines and articles are set in Newsreader.
+White pages, near-black text and an olive green accent. Headlines and articles are set in Newsreader; menus and small text in DM Sans.
 
 ## Licence
 

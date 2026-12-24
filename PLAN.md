@@ -50,7 +50,7 @@ The design in `design/` is what the owner approved. These are the choices behind
 
 ## Open
 
-- **The menu font.** The design uses DM Sans. The theme uses Manrope, a close match, until the owner says yes to adding DM Sans.
+Nothing.
 
 ## Settled while building
 
@@ -76,4 +76,5 @@ The design in `design/` is what the owner approved. These are the choices behind
 - **The settings** are only things a site may want to turn off or name. Colours stay with the design.
 - **The site's name** in the side menu is sized by how wide its letters are, so it stays on one line. Only a very long one takes two.
 - **The screenshots** use made-up stories and drawings, because the repository is public.
+- **The menu font is DM Sans**, as in the design, from 0.1.1. Version 0.1.0 went out with Manrope.
 - **"Advertisement"** is written over each ad.
