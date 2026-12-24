@@ -3,7 +3,8 @@
 // balafama wearing Wari, to look at while building: node tests/browser/preview.mjs starts it. Read-only and GET only.
 // The active theme, the menus and the made-up regions are set in this process's memory, never saved, and the page
 // cache is off. ?bare leaves the made-up regions out and shows the front page's
-// real newest stories; ?unpinned shows a front page with no pinned stories.
+// real newest stories; ?unpinned shows a front page with no pinned stories;
+// ?sample fills a list's page with samples.
 // The way in is Livery's. It uses Teme's own classes, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -61,6 +62,28 @@ $app->booted(function ($app) use ($path): void {
             $view->with('page', new App\Domain\Site\ViewModels\LatestView($lead, $picks, $feed));
         }
     });
+    // ?sample fills a section, a writer or a search with stories that have pictures, and a section with topics;
+    // ?sample=in puts the section under another. Balafama's own lists have few pictures and its categories no topics.
+    Illuminate\Support\Facades\View::composer(['theme::templates.archive', 'theme::templates.author', 'theme::templates.search'], function ($view) use ($stories): void {
+        $page = $view->getData()['page'];
+        if (! isset($_GET['sample']) || $page->subject === null) {
+            return;
+        }
+        $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
+        $items = $stories(12, 'health');
+        $new = ['items' => $items];
+        if ($page->subject->kind === 'term') {
+            $term = fn (string $name): object => new App\Domain\Site\ViewModels\TermLink($name, '/category/health/', 'category');
+            $in = $_GET['sample'] === 'in';
+            $new['subject'] = $change($page->subject, ['description' => 'A sample description, to see where a section says what it is about.', 'parent' => $in ? $term('House & Home') : null, 'children' => $in ? [] : array_map($term, ['Cleaning+Organizing', 'Design+Decorating', 'Real Estate', 'Rooms'])]);
+        } elseif ($page->subject->kind === 'author') {
+            $new['subject'] = $change($page->subject, ['role' => 'A sample role', 'description' => 'A sample introduction, to see how a writer’s own words sit beside their picture when they run to two lines.']);
+        } elseif ($page->search !== null) {
+            $items[2] = $change($items[2], ['image' => null]);
+            $new['search'] = $change($page->search, ['results' => array_map(fn (object $item): object => new App\Domain\Site\ViewModels\SearchResult($item, 'A sample line from the story with a <mark>matching</mark> word in it.'), $items)]);
+        }
+        $view->with('page', $change($page, $new));
+    });
     Illuminate\Support\Facades\View::creator('theme::*', function () use ($app, $path, $stories): void {
         static $done = false;
         if ($done) {
@@ -81,7 +104,7 @@ $app->booted(function ($app) use ($path): void {
         $titles = ['Health Benefits of Unripe Plantain', 'What Is Sulphur Intolerance?', 'How to Get Coffee Stains Out of Carpet', '12 Types of Grass for the Perfect Lawn', 'What to Serve with Lobster'];
         $list = '<section class="list"><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
-        $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside' => $region('<span>300 x 600</span>')];
+        $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside' => $region('<span>300 x 600</span>'), 'ad-list' => $region('<span>728 x 90</span>')];
         if ($path === '/') {
             // The front page's blocks, as an owner would set them up.
             $block = fn (?string $heading, ?string $slug, int $count, bool $images = true): string => view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $stories($count, $slug), 'images' => $images, 'region' => 'front-sections'])->render();

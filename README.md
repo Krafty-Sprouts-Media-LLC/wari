@@ -4,7 +4,7 @@ A calm magazine theme for [Teme](https://github.com/temecms/teme), for sites abo
 
 It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
 
-> **Not ready to install.** The theme is being built in stages; the page frame, the article page and the front page are done. [PLAN.md](PLAN.md) says what is done and what is next.
+> **Not ready to install.** The theme is being built in stages; every page readers browse is done; comments, password pages and error pages are not. [PLAN.md](PLAN.md) says what is done and what is next.
 
 ## What it will look like
 

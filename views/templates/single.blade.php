@@ -26,11 +26,7 @@
     @regionHasContent('ad-beside') @php($side = true) @endregionHasContent
     <article class="story {{ $shape }}{{ $side ? ' with-side' : '' }}">
         <header class="story-head">
-            @if (count($page->breadcrumbs ?? []) > 1)
-                <nav class="crumbs" aria-label="{{ __('Breadcrumb') }}">
-                    <ol>@foreach (array_slice($page->breadcrumbs, 0, -1) as $crumb)<li><a href="{{ $crumb->url }}">{{ $crumb->name }}</a></li>@endforeach</ol>
-                </nav>
-            @endif
+            @include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs, 'whole' => false])
             @include('theme::partials.story-meta', ['kicker' => null, 'minutes' => $page->readingMinutes])
             <x-teme::around-title where="before" />
             <h{{ $isFront ? 2 : 1 }} class="title" data-title>{{ $page->title }}</h{{ $isFront ? 2 : 1 }}>

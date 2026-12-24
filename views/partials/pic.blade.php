@@ -1,0 +1,2 @@
+{{-- A story's picture in a list, given $item, cropped to the list's shape; with none, its section's icon on a plain block. Decoration: the title is beside it. --}}
+<div class="pic{{ $item->image === null ? ' none' : '' }}">@if ($item->image !== null)<x-teme::image :id="$item->image->id" context="card" :decorative="true" />@else @include('theme::partials.section-icon', ['label' => (string) $item->kicker?->name]) @endif</div>

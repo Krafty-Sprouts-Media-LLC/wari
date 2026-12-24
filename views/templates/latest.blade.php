@@ -14,12 +14,11 @@
             default => array_slice($page->feed->items, 0, 3),
         };
         $stories = $pinned ? $page->feed->items : array_slice($page->feed->items, count($beside));
-        $pictures = array_filter($stories, fn ($item) => $item->image !== null) !== [];
         $number = $page->feed->pagination->current;
         $title = $isFront ? __('Latest stories') : ($page->feed->subject?->title ?? __('Latest stories'));
     @endphp
     @if (! $isFront)
-        <header class="story-head"><h1 class="title">{{ $title }}@if ($number > 1)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h1></header>
+        <header class="story-head">@include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs])<h1 class="title">{{ $title }}@if ($number > 1)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h1></header>
     @endif
     @if ($page->lead !== null)
         <div class="opening{{ $beside === [] ? ' alone' : '' }}">
@@ -49,12 +48,7 @@
             @if ($isFront)
                 <div class="block-head"><h2 id="latest-h">{{ $title }}@if ($number > 1)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h2></div>
             @endif
-            <div class="grid across-3">
-                @foreach ($stories as $item)
-                    @include('theme::partials.card', ['item' => $item, 'level' => $isFront ? 3 : 2, 'pictures' => $pictures])
-                    <x-teme::between-items :after="$loop->iteration" :last="$loop->last" />
-                @endforeach
-            </div>
+            @include('theme::partials.stories', ['items' => $stories, 'level' => $isFront ? 3 : 2])
         </section>
     @elseif ($page->lead === null)
         <p class="nothing">{{ __('Nothing published yet.') }}</p>

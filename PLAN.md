@@ -11,8 +11,8 @@ What is done, what is next, and what the owner decided.
 | 0 | The design, the name, the repository and these documents | Done, 24/12/2026 |
 | 1 | The frame of every page (side menu, top line, footer, header ad) and the article page | Done, 24/12/2026 |
 | 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | Done, 24/12/2026 |
-| 3 | Section, writer, search, plain page and "page not found" | Next |
-| 4 | Comments, password pages, error pages and the theme's settings | |
+| 3 | Section, writer, search, plain page and "page not found" | Done, 24/12/2026 |
+| 4 | Comments, password pages, error pages and the theme's settings | Next |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
 
 ## Decided
@@ -64,4 +64,9 @@ The design in `design/` is what the owner approved. These are the choices behind
 - **The editor's picks** are the pinned stories: the newest pinned one leads, the next three are the picks. With none pinned, the newest story leads and the next three stand beside it as "Also new".
 - **The front page's second ad** sits above the latest stories. An ad between two blocks would be a card in that region.
 - **Lists where no story has a picture** show words only, not a row of empty boxes.
+- **A list's first row is wider** when its stories don't divide by three, so no row ends with a gap. Teme gives twelve to a page, and a section's first page shows one of them large.
+- **Inside a topic**, the buttons under the title are the section above it and the topic itself. The design showed the topic's neighbours too; Teme doesn't give them (`FINDINGS.md`).
+- **A search with no matches** has no "Popular right now", because Teme counts no reads and gives a search no other stories.
+- **Tag, date and content type pages** look like a section's page.
+- **A page used as the front page** is followed by the front page's blocks.
 - **"Advertisement"** is written over each ad.

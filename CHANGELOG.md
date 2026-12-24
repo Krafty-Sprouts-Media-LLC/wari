@@ -11,6 +11,11 @@ Being built in stages. So far:
 - The front page: a lead story with the editor's picks beside it, the blocks you set up, then the latest stories with numbered pages.
 - Front page blocks from Teme's Featured posts card. How many stories a block holds decides how it looks; with pictures off it is a numbered list, as for the most read.
 - A place for an ad above the front page's latest stories.
+- Section pages: what the section is about, buttons for its topics, one large story and then the rest. Tags and dates look the same.
+- Writer pages, with their picture or initials, their role and their own words.
+- Search results with the words that matched, and buttons for each kind of content when there is more than one.
+- Plain pages such as About, and "page not found" with a search and three new stories. Neither has ads.
+- A place for an ad between the stories of a list.
 - Sharing to Facebook, X and Pinterest, and Copy link.
 - A place beside the article for a list such as the most read, a place after it, and two places for ads: the top of every page, and beside the article on computers. An empty place shows nothing.
 - Four menus: the side menu, the publisher's sister sites, the footer and the follow icons.

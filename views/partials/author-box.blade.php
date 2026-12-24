@@ -5,7 +5,7 @@
             @if ($author->picture !== null)
                 <img src="{{ $author->picture['url'] }}" alt="" width="64" height="64" loading="lazy">
             @else
-                <span class="initials" aria-hidden="true">{{ mb_strtoupper(implode('', array_map(fn (string $word): string => mb_substr($word, 0, 1), array_slice(preg_split('/\s+/u', trim($author->name)) ?: [], 0, 2)))) }}</span>
+                @include('theme::partials.initials', ['name' => $author->name])
             @endif
             <div>
                 <h2 id="author-{{ $loop->index }}">@if ($author->url !== '')<a href="{{ $author->url }}">{{ $author->name }}</a>@else{{ $author->name }}@endif</h2>
