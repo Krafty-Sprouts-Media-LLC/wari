@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.1.1 - not released
+## 0.1.1 - 24/12/2026
 
 - Menus, labels, buttons and other small text are set in DM Sans, as in the approved design. Version 0.1.0 used Manrope.
 
