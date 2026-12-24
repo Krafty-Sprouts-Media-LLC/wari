@@ -50,7 +50,7 @@ node tests/version.mjs              # one version, within Teme's budgets
 node tests/browser/preview.mjs      # balafama wearing Wari, at http://127.0.0.1:8198/. Ctrl+C stops it
 ```
 
-The preview is read-only: it wears Wari, with made-up menus and ads, in its own memory only. The front page there shows articles picked for having pictures. Add `?bare` to an address to leave out the made-up regions and see the front page's real newest stories, or `?unpinned` for a front page with nothing pinned. Add `?sample` to a section, a writer or a search to fill it with stories that have pictures and with sample words, and `?sample=in` to see a topic inside a section. Balafama's own theme is never changed.
+The preview is read-only: it wears Wari, with made-up menus and ads, in its own memory only. The front page there shows articles picked for having pictures. Add `?bare` to an address to leave out the made-up regions and see the front page's real newest stories, or `?unpinned` for a front page with nothing pinned. Add `?sample` to a section, a writer or a search to fill it with stories that have pictures and with sample words, and `?sample=in` to see a topic inside a section; on an article it gives the writer a bio. `?settings` turns the theme's settings the other way. Password, error and comment pages are at `/_teme/comments/pending?show=locked`, `wrong`, `error`, `refused` and `older`. Balafama's own theme is never changed.
 
 And from `balafama/`, while Wari isn't in its `.env`: `TEME_THEME_PATHS=workshop/themes/wari php artisan teme:theme:check wari`.
 

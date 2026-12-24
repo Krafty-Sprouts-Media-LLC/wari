@@ -16,6 +16,9 @@ Being built in stages. So far:
 - Search results with the words that matched, and buttons for each kind of content when there is more than one.
 - Plain pages such as About, and "page not found" with a search and three new stories. Neither has ads.
 - A place for an ad between the stories of a list.
+- Comments under articles and pages, with replies, and a form that works with no script.
+- Pages for a password, for an error and for replying to a comment.
+- Settings: the publisher's name, the name after © at the foot, the site's name beside the logo, and whether to show reading times, sharing, the writer under an article and "Keep reading".
 - Sharing to Facebook, X and Pinterest, and Copy link.
 - A place beside the article for a list such as the most read, a place after it, and two places for ads: the top of every page, and beside the article on computers. An empty place shows nothing.
 - Four menus: the side menu, the publisher's sister sites, the footer and the follow icons.

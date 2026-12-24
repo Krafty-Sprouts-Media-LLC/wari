@@ -53,7 +53,12 @@
     },
     "settings": [
         { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },
-        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false }
+        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false },
+        { "key": "copyright", "type": "text", "label": "Copyright name", "description": "Shown at the foot after © and the year. Leave it empty to use the site's name.", "fieldset": "site", "default": "" },
+        { "key": "show_reading_time", "type": "boolean", "label": "Show how long a story takes to read", "description": "On articles, and on every list of stories.", "fieldset": "content", "default": true },
+        { "key": "show_share", "type": "boolean", "label": "Show the sharing row", "fieldset": "content", "default": true },
+        { "key": "show_author_box", "type": "boolean", "label": "Show the writer under an article", "description": "Only for a writer who has written a bio.", "fieldset": "content", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Show “Keep reading” under an article", "fieldset": "content", "default": true }
     ],
     "assets": {
         "manifest": "public/build/manifest.json",

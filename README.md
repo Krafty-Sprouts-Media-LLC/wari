@@ -4,7 +4,7 @@ A calm magazine theme for [Teme](https://github.com/temecms/teme), for sites abo
 
 It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
 
-> **Not ready to install.** The theme is being built in stages; every page readers browse is done; comments, password pages and error pages are not. [PLAN.md](PLAN.md) says what is done and what is next.
+> **Not ready to install.** The theme is being built in stages; every page is built; the last checks before version 0.1.0 are not done. [PLAN.md](PLAN.md) says what is done and what is next.
 
 ## What it will look like
 
@@ -29,6 +29,18 @@ Under them come your own blocks. Add Featured posts cards to the region "Front p
 | Any number, with pictures off | A numbered list. Choose the stories yourself: Wari doesn't count reads |
 
 Give a block the same name as its section, such as House & Home, and it gets a link to all of that section's stories.
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| Publisher | The name in "A … publication" at the top. Leave it empty to show none |
+| Show the site's name beside the logo | For a logo that is only a mark |
+| Copyright name | The name after © at the foot. Leave it empty to use the site's name |
+| Show how long a story takes to read | On articles and on every list |
+| Show the sharing row | On articles |
+| Show the writer under an article | Only for a writer who has written a bio |
+| Show "Keep reading" under an article | Related stories |
 
 ## Colours and type
 

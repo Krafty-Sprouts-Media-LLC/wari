@@ -4,7 +4,8 @@
 // The active theme, the menus and the made-up regions are set in this process's memory, never saved, and the page
 // cache is off. ?bare leaves the made-up regions out and shows the front page's
 // real newest stories; ?unpinned shows a front page with no pinned stories;
-// ?sample fills a list's page with samples.
+// ?sample fills a list's page with samples;
+// ?settings turns the theme's settings the other way.
 // The way in is Livery's. It uses Teme's own classes, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -62,6 +63,50 @@ $app->booted(function ($app) use ($path): void {
             $view->with('page', new App\Domain\Site\ViewModels\LatestView($lead, $picks, $feed));
         }
     });
+    // Pages balafama can't show on its own, at /_teme/comments/pending?show=locked, wrong, error, refused or older.
+    $app['router']->getRoutes()->refreshNameLookups();
+    $pending = $app['router']->getRoutes()->getByName('teme.comments.pending');
+    $show = function (Illuminate\Http\Request $request) {
+        $locked = new App\Domain\Site\ViewModels\ProtectedView('A story behind a password', 'post', '/');
+        $draw = function (string $kind, object $view) use ($request): object {
+            App\Http\Site\PublicPage::start($request);
+
+            return App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent($kind), $view);
+        };
+        $refused = function () use ($draw): object {
+            $id = Illuminate\Support\Facades\DB::table('comments')->where('status', 'approved')->whereNull('parent_id')->where('kind', 'comment')->orderByDesc('created_at')->value('id');
+            $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
+            $view = app(App\Domain\Site\RespondViews::class)->reply($id);
+            $errors = [['field' => 'text', 'message' => 'Write a comment', 'target' => 'c-text'], ['field' => 'email', 'message' => 'Enter an email address, like name@example.com', 'target' => 'c-email']];
+
+            return $draw('respond', $change($view, ['context' => $change($view->context, ['pending' => true, 'byAuthor' => true]), 'form' => $change($view->form, ['errors' => $errors, 'values' => ['name' => 'Sample reader', 'email' => 'name']])]));
+        };
+
+        return match ($request->query('show')) {
+            'locked' => $draw('protected', $locked),
+            'wrong' => $draw('protected', $locked->withError('That password isn’t right. Try again.')),
+            'error' => App\Http\Site\PublicPage::error(new Symfony\Component\HttpKernel\Exception\HttpException(503)),
+            'refused' => $refused(),
+            'older' => (function () use ($draw): object {
+                $id = Illuminate\Support\Facades\DB::table('comment_stats')->orderByDesc('approved_count')->value('content_id');
+                $address = '/a-story/';
+                $view = app(App\Domain\Site\CommentViews::class)->page(App\Domain\Contents\Models\Content::findOrFail($id), 1, $address);
+                $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
+                $pages = new App\Domain\Site\ViewModels\Pagination(2, 3, $address.'#comments', $address.'comments/page/3/');
+
+                return $draw('comments', $change($view, ['comments' => $change($view->comments, ['current' => 2, 'total' => 3, 'items' => array_slice($view->comments->items, 0, 4), 'pagination' => $pages])]));
+            })(),
+            default => response()->json(['comments' => []]),
+        };
+    };
+    $pending->setAction(['uses' => $show] + array_diff_key($pending->getAction(), ['controller' => true]));
+    // ?sample gives an article's writers a bio: none of balafama's has one.
+    Illuminate\Support\Facades\View::composer('theme::partials.author-box', function ($view): void {
+        $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
+        if (isset($_GET['sample'])) {
+            $view->with('authors', array_map(fn (object $one): object => $change($one, ['bio' => 'A sample bio, to see how a writer’s own words sit under their name at the end of an article.']), $view->getData()['authors']));
+        }
+    });
     // ?sample fills a section, a writer or a search with stories that have pictures, and a section with topics;
     // ?sample=in puts the section under another. Balafama's own lists have few pictures and its categories no topics.
     Illuminate\Support\Facades\View::composer(['theme::templates.archive', 'theme::templates.author', 'theme::templates.search'], function ($view) use ($stories): void {
@@ -97,6 +142,12 @@ $app->booted(function ($app) use ($path): void {
             'footer' => ['label' => 'f', 'tree' => [$link('About us', '/about/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/')]],
             'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', [], 'facebook'), $link('X', 'https://x.com/example', [], 'x'), $link('Pinterest', 'https://www.pinterest.com/example/', [], 'none')]],
         ];
+        if (isset($_GET['settings'])) {
+            // ?settings turns every setting the other way, in memory.
+            $design = $app->make(App\Domain\Design\SiteDesign::class);
+            $now = $design->themeSettings();
+            (fn () => $this->themeSettings = ['copyright' => 'A sample company, LLC', 'publisher' => '', 'show_reading_time' => false, 'show_share' => false, 'show_author_box' => false, 'show_related' => false] + $now)->call($design);
+        }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
         if (isset($_GET['bare'])) {
             return;

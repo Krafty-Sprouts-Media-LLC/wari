@@ -8,7 +8,7 @@
         </nav>
     @endif
     <div class="foot-end">
-        <p>© {{ $site->year }} {{ $site->name }}</p>
+        <p>© {{ $site->year }} {{ trim((string) ($themeSettings['copyright'] ?? '')) ?: $site->name }}</p>
         @if ($pages !== [])
             <nav aria-label="{{ __('Footer') }}">
                 @foreach ($pages as $item)<a href="{{ $item['url'] }}"@if ($item['current']) aria-current="page"@endif @if ($item['opensNewTab']) target="_blank" rel="noopener"@endif>{{ $item['label'] }}</a>@endforeach

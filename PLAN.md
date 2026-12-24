@@ -12,8 +12,8 @@ What is done, what is next, and what the owner decided.
 | 1 | The frame of every page (side menu, top line, footer, header ad) and the article page | Done, 24/12/2026 |
 | 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | Done, 24/12/2026 |
 | 3 | Section, writer, search, plain page and "page not found" | Done, 24/12/2026 |
-| 4 | Comments, password pages, error pages and the theme's settings | Next |
-| 5 | Checks on real content, screenshots and version 0.1.0 | |
+| 4 | Comments, password pages, error pages and the theme's settings | Done, 24/12/2026 |
+| 5 | Checks on real content, screenshots and version 0.1.0 | Next |
 
 ## Decided
 
@@ -69,4 +69,9 @@ The design in `design/` is what the owner approved. These are the choices behind
 - **A search with no matches** has no "Popular right now", because Teme counts no reads and gives a search no other stories.
 - **Tag, date and content type pages** look like a section's page.
 - **A page used as the front page** is followed by the front page's blocks.
+- **The comment form is Teme's own**, only styled, so its order (comment first, then name and email) and its words follow Teme.
+- **Comments have no pictures.** A comment by the article's writer says "Writer of this story".
+- **On phones, replies step in once.** Deeper ones stay at that step, and "In reply to" says who they answer.
+- **Password, error and comment-reply pages have no ads.**
+- **The settings** are only things a site may want to turn off or name. Colours stay with the design.
 - **"Advertisement"** is written over each ad.

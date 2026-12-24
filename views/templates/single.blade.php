@@ -39,7 +39,7 @@
                     @include('theme::partials.authors', ['authors' => $page->authors])
                     <span><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>@if ($page->updatedText !== null && $page->updated !== null), {{ __('updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span>
                 </p>
-                @include('theme::partials.share', ['title' => $page->title, 'url' => $page->url])
+                @includeWhen($themeSettings['show_share'] ?? true, 'theme::partials.share', ['title' => $page->title, 'url' => $page->url])
             </div>
         </header>
         @if ($picture !== '')
@@ -52,8 +52,9 @@
             @if ($page->tags !== [])
                 <ul class="tags" aria-label="{{ __('Tags') }}">@foreach ($page->tags as $tag)<li><a href="{{ $tag->url }}" rel="tag">{{ $tag->name }}</a></li>@endforeach</ul>
             @endif
-            @include('theme::partials.author-box', ['authors' => $page->authors])
+            @includeWhen($themeSettings['show_author_box'] ?? true, 'theme::partials.author-box', ['authors' => $page->authors])
             <x-teme::region name="after-content" />
+            @include('theme::partials.comments', ['comments' => $page->comments])
         </div>
         @if ($side)
             <aside class="story-side" aria-label="{{ __('More to read') }}">
@@ -62,7 +63,7 @@
             </aside>
         @endif
     </article>
-    @if ($page->related !== [])
+    @if ($page->related !== [] && ($themeSettings['show_related'] ?? true))
         <section class="more" aria-labelledby="more-h">
             <h2 id="more-h">{{ __('Keep reading') }}</h2>
             <div class="grid">

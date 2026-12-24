@@ -20,6 +20,7 @@
             @include('theme::partials.field-list', ['fields' => $page->shownFields('before')])
             <div class="text">{!! $page->bodyHtml !!}</div>
             @include('theme::partials.field-list', ['fields' => $page->shownFields('after')])
+            @include('theme::partials.comments', ['comments' => $page->comments])
         </div>
     </article>
     @if ($isFront)
