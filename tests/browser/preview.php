@@ -2,7 +2,8 @@
 
 // balafama wearing Wari, to look at while building: node tests/browser/preview.mjs starts it. Read-only and GET only.
 // The active theme, the menus and the made-up regions are set in this process's memory, never saved, and the page
-// cache is off. ?bare leaves the made-up regions out.
+// cache is off. ?bare leaves the made-up regions out and shows the front page's
+// real newest stories; ?unpinned shows a front page with no pinned stories.
 // The way in is Livery's. It uses Teme's own classes, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -34,13 +35,38 @@ $_SERVER['SCRIPT_FILENAME'] = $root.'/public/index.php';
 define('LARAVEL_START', microtime(true));
 require $root.'/vendor/autoload.php';
 $app = require $root.'/bootstrap/app.php';
-$app->booted(function ($app): void {
+$app->booted(function ($app) use ($path): void {
     $app->resolving(App\Domain\Themes\ActiveTheme::class, function ($active) use ($app): void {
         $wari = $app->make(App\Domain\Themes\ThemeRegistry::class)->find('wari');
         (fn () => [$this->read, $this->theme] = [true, $wari])->call($active);
         (fn () => $this->point())->call($active);
     });
-    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
+    // The newest stories with a picture, never the same one twice: balafama's newest posts are mostly tests.
+    $used = [];
+    $stories = function (int $count, ?string $slug = null) use ($app, &$used): array {
+        $found = Illuminate\Support\Facades\DB::table('contents')->where('type', 'post')->where('status', 'published')->whereNull('deleted_at')
+            ->whereNotNull('fields->'.App\Domain\Fields\BuiltInFields::FEATURED_IMAGE.'->id')->whereNotIn('id', $used)
+            ->when($slug !== null, fn ($query) => $query->whereExists(fn ($filed) => $filed->selectRaw('1')->from('content_terms')->join('terms', 'terms.id', '=', 'content_terms.term_id')
+                ->whereColumn('content_terms.content_id', 'contents.id')->where('content_terms.scope', 'published')->where('terms.taxonomy', 'category')->where('terms.slug', $slug)))
+            ->orderByDesc('published_at')->limit($count)->pluck('id')->all();
+        $used = [...$used, ...$found];
+
+        return $app->make(App\Domain\Site\ListingViews::class)->items($found);
+    };
+    Illuminate\Support\Facades\View::composer('theme::templates.latest', function ($view) use ($stories): void {
+        $page = $view->getData()['page'];
+        if (! isset($_GET['bare']) && $page->lead !== null) {
+            [$lead, $picks] = [$stories(1, 'health')[0], isset($_GET['unpinned']) ? [] : $stories(3, 'health')];
+            $feed = new App\Domain\Site\ViewModels\ListingView($page->feed->subject, $stories(12, 'health'), $page->feed->pagination, total: $page->feed->total);
+            $view->with('page', new App\Domain\Site\ViewModels\LatestView($lead, $picks, $feed));
+        }
+    });
+    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app, $path, $stories): void {
+        static $done = false;
+        if ($done) {
+            return;
+        }
+        $done = true;
         $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => false, 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n === 'none' ? null : $n, 'children' => $c];
         $slots = [
             'primary' => ['label' => 'p', 'tree' => [$link('Beauty+Style', '/category/beauty/'), $link('Celebrations', '/category/celebrations/'), $link('Food+Drink', '/category/food/'), $link('Health', '/category/health/', [$link('Conditions', '/category/conditions/'), $link('News', '/category/news/')]), $link('House & Home', '/category/home/'), $link('Life', '/category/lifestyle/'), $link('Machine+Tools', '/category/tools/')]],
@@ -56,6 +82,12 @@ $app->booted(function ($app): void {
         $list = '<section class="list"><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside' => $region('<span>300 x 600</span>')];
+        if ($path === '/') {
+            // The front page's blocks, as an owner would set them up.
+            $block = fn (?string $heading, ?string $slug, int $count, bool $images = true): string => view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $stories($count, $slug), 'images' => $images, 'region' => 'front-sections'])->render();
+            $made['front-sections'] = $region($block('Beauty+Style', 'beauty-style', 3).$block(null, 'home-garden', 1).$block('Nutrition', 'nutrition', 4).$block('Most read', 'nature', 5, false).$block('Fitness', 'fitness', 5).$block('Parenting', 'parenting', 2));
+            $made['ad-front'] = $region('<span>728 x 90</span>');
+        }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
     });
 });

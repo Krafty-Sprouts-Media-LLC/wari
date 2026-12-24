@@ -10,8 +10,8 @@ What is done, what is next, and what the owner decided.
 |---|---|---|
 | 0 | The design, the name, the repository and these documents | Done, 24/12/2026 |
 | 1 | The frame of every page (side menu, top line, footer, header ad) and the article page | Done, 24/12/2026 |
-| 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | Next |
-| 3 | Section, writer, search, plain page and "page not found" | |
+| 2 | The front page: lead, editor's picks, section blocks, most read, latest stories | Done, 24/12/2026 |
+| 3 | Section, writer, search, plain page and "page not found" | Next |
 | 4 | Comments, password pages, error pages and the theme's settings | |
 | 5 | Checks on real content, screenshots and version 0.1.0 | |
 
@@ -59,4 +59,9 @@ The design in `design/` is what the owner approved. These are the choices behind
 - **The section's name over an article's title** is left out. The trail above it, Home / House & Home, already says it.
 - **Topics in the side menu** show under a section while the reader is in it, when the menu has them.
 - **On phones, what stands beside an article** comes after it, so the most read isn't lost. The ad there is for computers only.
+- **The front page's blocks** are Featured posts cards the owner adds, and each one's shape follows how many stories it holds. `README.md` has the table.
+- **"All House & Home"** shows when a block's heading is the name of its stories' section. Any other heading has no link, so a link never leads somewhere the heading doesn't say.
+- **The editor's picks** are the pinned stories: the newest pinned one leads, the next three are the picks. With none pinned, the newest story leads and the next three stand beside it as "Also new".
+- **The front page's second ad** sits above the latest stories. An ad between two blocks would be a card in that region.
+- **Lists where no story has a picture** show words only, not a row of empty boxes.
 - **"Advertisement"** is written over each ad.

@@ -1,10 +1,51 @@
-{{-- A Featured posts card, given $heading, $items and $images: small pictures beside the titles, or, with pictures switched off, a numbered list, as for the most read. --}}
-<section class="list">
+{{--
+    A Featured posts card, given $heading, $items, $images and $region. On the front page its shape follows how many
+    stories it holds: one is a band, two or three are a row, four or more open with a large one. With pictures switched
+    off it is a numbered list, as for the most read. Anywhere else it is a short list with small pictures.
+    A heading that is the name of a story's section links to that section.
+--}}
+@php
+    $front = $region === 'front-sections';
+    $many = count($items);
+    $name = mb_strtolower(trim((string) $heading));
+    $section = null;
+    foreach ($front && $images && $many > 1 ? $items : [] as $item) {
+        if ($item->kicker !== null && mb_strtolower($item->kicker->name) === $name) {
+            $section = $item->kicker;
+            break;
+        }
+    }
+    $opener = $front && $images && ($many === 1 || $many > 3) ? $items[0] : null;
+    $rest = $opener === null ? $items : array_slice($items, 1);
+    $pictures = array_filter($rest, fn ($item) => $item->image !== null) !== [];
+    $across = match (true) {
+        count($rest) % 3 === 0 => 3,
+        count($rest) % 4 === 0 => 4,
+        count($rest) === 2 => 2,
+        default => 3,
+    };
+@endphp
+<section class="{{ $front ? 'block' : 'list' }}">
     @if ($heading !== null)
-        <h2>{{ $heading }}</h2>
+        @if ($front)
+            <div class="block-head"><h2>{{ $heading }}</h2>@if ($section !== null)<a href="{{ $section->url }}">{{ __('All :section', ['section' => $section->name]) }}</a>@endif</div>
+        @else
+            <h2>{{ $heading }}</h2>
+        @endif
     @endif
-    @if ($items !== [])
-        <{{ $images ? 'ul' : 'ol' }}>
+    @if ($front && $images)
+        @if ($opener !== null)
+            @include('theme::partials.feature', ['item' => $opener, 'look' => $many === 1 ? 'band' : 'opener', 'level' => $heading === null ? 2 : 3])
+        @endif
+        @if ($rest !== [])
+            <div class="grid across-{{ $across }}">
+                @foreach ($rest as $item)
+                    @include('theme::partials.card', ['item' => $item, 'level' => $heading === null ? 2 : 3, 'pictures' => $pictures])
+                @endforeach
+            </div>
+        @endif
+    @elseif ($items !== [])
+        <{{ $images ? 'ul' : 'ol' }}{!! $front ? ' class="ranked"' : '' !!}>
             @foreach ($items as $item)
                 <li>@if ($images && $item->image !== null)<x-teme::image :id="$item->image->id" context="thumb" :decorative="true" />@endif<a href="{{ $item->url }}">{{ $item->title }}</a></li>
             @endforeach

@@ -4,7 +4,7 @@ A calm magazine theme for [Teme](https://github.com/temecms/teme), for sites abo
 
 It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
 
-> **Not ready to install.** The theme is being built in stages; the page frame and the article page are done. [PLAN.md](PLAN.md) says what is done and what is next.
+> **Not ready to install.** The theme is being built in stages; the page frame, the article page and the front page are done. [PLAN.md](PLAN.md) says what is done and what is next.
 
 ## What it will look like
 
@@ -14,6 +14,23 @@ It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts M
 - **Section, writer, search and "page not found" pages** of their own.
 - **A line at the top** that says who publishes the site and opens a list of its sister sites.
 - **Places for ads** that belong to no ad network and take no room while they are empty.
+
+## Setting up the front page
+
+The first story is the newest one you pinned, and the next three pinned are the editor's picks. With nothing pinned, the newest stories are used.
+
+Under them come your own blocks. Add Featured posts cards to the region "Front page, under the first stories". What a block looks like depends on how many stories it holds:
+
+| Stories | What it looks like |
+|---|---|
+| 1 | A wide coloured band. Leave the heading empty |
+| 2 or 3 | A row of cards |
+| 4 or more | One large story, then the rest as cards |
+| Any number, with pictures off | A numbered list. Choose the stories yourself: Wari doesn't count reads |
+
+Give a block the same name as its section, such as House & Home, and it gets a link to all of that section's stories.
+
+## Colours and type
 
 White pages, near-black text and an olive green accent. Headlines and articles are set in Newsreader.
 

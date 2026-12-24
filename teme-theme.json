@@ -43,9 +43,11 @@
         "social": "Follow icons"
     },
     "regions": {
+        "front-sections": { "label": "Front page, under the first stories", "max": 12 },
         "beside": { "label": "Beside the article, such as most read", "max": 3 },
         "after-content": { "label": "After the article", "max": 5 },
         "ad-top": { "label": "Top of every page", "group": "Ad placements", "size": "728x90", "max": 3 },
+        "ad-front": { "label": "Front page, above the latest stories", "group": "Ad placements", "size": "728x90", "max": 3 },
         "ad-beside": { "label": "Beside the article, computers only", "group": "Ad placements", "size": "300x600", "minWidth": 1191, "max": 3 }
     },
     "settings": [
