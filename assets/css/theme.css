@@ -235,7 +235,7 @@
         }
         /* The name fills one line: its size comes from how many letters it has. */
         .side .brand {
-            font-size: clamp(1.375rem, calc((var(--side) - 2 * var(--side-gap)) / (var(--n) * 0.485)), 2.75rem);
+            font-size: clamp(1.375rem, calc((var(--side) - 2 * var(--side-gap)) / (var(--n) * 0.5)), 2.75rem);
         }
     }
     .tagline {
@@ -450,7 +450,7 @@
     .phone-bar .brand {
         justify-content: center;
         text-align: center;
-        font-size: clamp(1.25rem, calc((100vw - 140px) / (var(--n) * 0.485)), 1.875rem);
+        font-size: clamp(1.25rem, calc((100vw - 140px) / (var(--n) * 0.5)), 1.875rem);
     }
     .phone-bar .brand img {
         max-height: 44px;
@@ -939,6 +939,51 @@
         overflow-x: auto;
         background: var(--tint);
     }
+    /* The cards an editor adds to an article */
+    .text a.card-button {
+        padding: 12px 22px;
+        border: 1px solid var(--accent);
+        border-radius: 3px;
+        font: 600 0.9375rem/1.4 var(--ui);
+        text-decoration: none;
+    }
+    .text a.card-button--primary {
+        background: var(--accent);
+        color: var(--teme-on-accent);
+    }
+    .text a.card-button:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--paper);
+    }
+    .text .card-callout {
+        padding: 20px 24px;
+        border: 0;
+        border-radius: 3px;
+        background: var(--tint);
+    }
+    .text .card-callout--tip {
+        background: oklch(from var(--accent) 0.96 0.012 h);
+    }
+    .text .card-callout--warning {
+        background: #fbeeec;
+    }
+    .text .card-faq :is(h2, h3, h4) {
+        margin: 0;
+        font-size: 1.3125rem;
+    }
+    .text .card-gallery ul {
+        padding: 0;
+        list-style: none;
+    }
+    .text :is(.card-gallery, .card-steps__list) > li + li,
+    .text .card-gallery li + li {
+        margin-top: 0;
+    }
+    .text :is(thead th, tbody:first-child tr:first-child > *) {
+        border-bottom-color: var(--ink);
+        font-weight: 650;
+    }
     .text hr {
         width: 80px;
         margin-inline: 0;
@@ -954,6 +999,9 @@
         }
         .text blockquote {
             font-size: 1.4375rem;
+        }
+        .text .card-gallery--grid ul {
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
         }
     }
 

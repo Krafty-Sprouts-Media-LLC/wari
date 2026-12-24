@@ -8,6 +8,13 @@
     "author_url": "https://kraftysprouts.com",
     "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/wari",
     "license": "MIT",
+    "screenshot": "screenshots/front.png",
+    "screenshots": [
+        { "path": "screenshots/front.png", "caption": "The front page: a lead story, the editor's picks and a block for each section" },
+        { "path": "screenshots/article.png", "caption": "An article, with the most read beside it" },
+        { "path": "screenshots/section.png", "caption": "A section, with buttons for its topics" },
+        { "path": "screenshots/phone.png", "caption": "The front page on a phone" }
+    ],
     "requires": { "teme": ">=1.23.0 <2.0" },
     "title_separator": "|",
     "per_page": 12,

@@ -47,6 +47,7 @@ A gap in Teme goes on temecms/teme's issues and into `FINDINGS.md`, never worked
 ```bash
 node build.mjs                      # after any change to assets/
 node tests/version.mjs              # one version, within Teme's budgets
+node tests/browser/screenshots.mjs  # the pictures in screenshots/, with the preview running
 node tests/browser/preview.mjs      # balafama wearing Wari, at http://127.0.0.1:8198/. Ctrl+C stops it
 ```
 
@@ -55,6 +56,15 @@ The preview is read-only: it wears Wari, with made-up menus and ads, in its own 
 And from `balafama/`, while Wari isn't in its `.env`: `TEME_THEME_PATHS=workshop/themes/wari php artisan teme:theme:check wari`.
 
 Look at the changed pages yourself, on a phone and a computer: an article with a wide picture, a square one, a small one and none.
+
+If a preview page comes out in another theme, load it again: something in Teme read the site's own theme afresh.
+
+## Release it
+
+1. Every change but documentation is a new version, with a `CHANGELOG.md` heading for it and the same version in `teme-theme.json`.
+2. Ordinary commits may be pushed at any time. **A release waits for the owner's yes, every time.**
+3. On the yes: date the heading (`## 1.2.3 - dd/MM/yyyy`), commit, push, then `git tag -a v1.2.3 -m "Wari 1.2.3"` and push the tag. The workflow checks it and publishes the release. Never move or delete a pushed tag.
+4. Check that the release is there, and update `PLAN.md`. Listing it in Teme's directory is a separate yes.
 
 ## Talking to the owner
 

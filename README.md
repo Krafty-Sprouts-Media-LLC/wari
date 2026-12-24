@@ -4,9 +4,11 @@ A calm magazine theme for [Teme](https://github.com/temecms/teme), for sites abo
 
 It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
 
-> **Not ready to install.** The theme is being built in stages; every page is built; the last checks before version 0.1.0 are not done. [PLAN.md](PLAN.md) says what is done and what is next.
+> **Not released yet.** Version 0.1.0 is ready and waits for its release. [PLAN.md](PLAN.md) says what is done and what is next.
 
-## What it will look like
+![The front page: a lead story with the editor's picks beside it, then a block for a section](screenshots/front.png)
+
+## What it looks like
 
 - **A side menu** that stays in view on computers: the logo, search, the site's sections and its follow icons. Phones get a menu button instead.
 - **A front page** that opens on the lead story with the editor's picks beside it, then a block for each section the site chooses, and the latest stories last.
@@ -14,6 +16,32 @@ It was designed for [Home Quirer](https://homequirer.com/), by [Krafty Sprouts M
 - **Section, writer, search and "page not found" pages** of their own.
 - **A line at the top** that says who publishes the site and opens a list of its sister sites.
 - **Places for ads** that belong to no ad network and take no room while they are empty.
+
+| An article | A section | On a phone |
+|---|---|---|
+| ![An article with the most read beside it](screenshots/article.png) | ![A section with buttons for its topics](screenshots/section.png) | ![The front page on a phone](screenshots/phone.png) |
+
+The stories and pictures in these are made up.
+
+## Set it up
+
+1. Add the theme's folder to `TEME_THEME_PATHS`, or install the package, then check it: `php artisan teme:theme:check wari`.
+2. Choose it under **Themes**.
+3. Under **Content › Navigation**, give its places a menu. Each is optional:
+   - **Side menu**: your sections. The words in a link's name choose its icon, in English: "Food+Drink" gets a fork and knife. A section's topics go under it.
+   - **Publisher line**: your sister sites.
+   - **Footer**: pages such as About and Contact.
+   - **Follow icons**: links to your social pages.
+4. Under **Content › Regions**, add what you want beside articles, after them and on the front page. An empty place shows nothing.
+
+## Places for ads
+
+| Place | Size | Where |
+|---|---|---|
+| Top of every page | 728x90, 320x100 on phones | Above the date. Not on plain pages, "page not found", errors or password pages |
+| Front page, above the latest stories | 728x90 | The front page |
+| Between the stories of a list | 728x90 | Sections, writers, tags, dates and search |
+| Beside the article | 300x600 | Computers only. It stays in view while the reader scrolls |
 
 ## Setting up the front page
 
