@@ -2,6 +2,12 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.3 - 27/12/2026
+
+- An article shows one date: "Updated" and the day, once it has changed more than 7 days after it was published, otherwise the day it was published. Before, it could show both. A new setting turns the updated date off.
+- Reading times are off to begin with. Lists of stories and articles now have a setting each.
+- The settings for articles are grouped: the top of an article and the end of one.
+
 ## 0.1.2 - 27/12/2026
 
 - Wari can be installed from a ZIP. Before, Teme refused the ZIP because it didn't say which version it was.

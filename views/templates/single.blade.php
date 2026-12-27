@@ -7,6 +7,9 @@
 
 @section('main')
     @php
+        // One date: the updated one once a story has changed more than 7 days after it was published, else the published one.
+        $isUpdated = ($themeSettings['show_updated_date'] ?? true) && $page->updated !== null && $page->updatedText !== null
+            && $page->updated->getTimestamp() - $page->published->getTimestamp() > 7 * 86400;
         ob_start();
     @endphp
     @if ($page->lead !== null && $page->leadIsFeatured)<x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@endif
@@ -27,7 +30,7 @@
     <article class="story {{ $shape }}{{ $side ? ' with-side' : '' }}">
         <header class="story-head">
             @include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs, 'whole' => false])
-            @include('theme::partials.story-meta', ['kicker' => null, 'minutes' => $page->readingMinutes])
+            @include('theme::partials.story-meta', ['kicker' => null, 'minutes' => $page->readingMinutes, 'article' => true])
             <x-teme::around-title where="before" />
             <h{{ $isFront ? 2 : 1 }} class="title" data-title>{{ $page->title }}</h{{ $isFront ? 2 : 1 }}>
             <x-teme::around-title where="after" />
@@ -37,7 +40,7 @@
             <div class="byline">
                 <p>
                     @include('theme::partials.authors', ['authors' => $page->authors])
-                    <span><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>@if ($page->updatedText !== null && $page->updated !== null), {{ __('updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span>
+                    <span><time datetime="{{ ($isUpdated ? $page->updated : $page->published)->format(DATE_ATOM) }}">{{ $isUpdated ? __('Updated :date', ['date' => $page->updatedText]) : $page->publishedText }}</time></span>
                 </p>
                 @includeWhen($themeSettings['show_share'] ?? true, 'theme::partials.share', ['title' => $page->title, 'url' => $page->url])
             </div>

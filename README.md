@@ -69,10 +69,12 @@ Give a block the same name as its section, such as House & Home, and it gets a l
 | Publisher | The name in "A … publication" at the top. Leave it empty to show none |
 | Show the site's name beside the logo | For a logo that is only a mark |
 | Copyright name | The name after © at the foot. Leave it empty to use the site's name |
-| Show how long a story takes to read | On articles and on every list |
-| Show the sharing row | On articles |
-| Show the writer under an article | Only for a writer who has written a bio |
-| Show "Keep reading" under an article | Related stories |
+| Show reading times in lists of stories | On the front page, sections, writers' pages, search and "Keep reading". Off to begin with |
+| Show the reading time | At the top of an article. Off to begin with |
+| Show the updated date | An article shows one date. Once it has changed more than 7 days after it was published, that date is "Updated" and the day it changed. Off, it is always the published date |
+| Show the sharing row | At the top of an article |
+| Show the writer | At the end of an article, only for a writer who has written a bio |
+| Show "Keep reading" | Related stories at the end of an article |
 
 ## Colours and type
 

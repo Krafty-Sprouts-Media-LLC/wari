@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "wari",
     "name": "Wari",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "description": "A calm magazine theme for home and everyday life, with a side menu that stays in view.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -62,10 +62,12 @@
         { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },
         { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false },
         { "key": "copyright", "type": "text", "label": "Copyright name", "description": "Shown at the foot after © and the year. Leave it empty to use the site's name.", "fieldset": "site", "default": "" },
-        { "key": "show_reading_time", "type": "boolean", "label": "Show how long a story takes to read", "description": "On articles, and on every list of stories.", "fieldset": "content", "default": true },
-        { "key": "show_share", "type": "boolean", "label": "Show the sharing row", "fieldset": "content", "default": true },
-        { "key": "show_author_box", "type": "boolean", "label": "Show the writer under an article", "description": "Only for a writer who has written a bio.", "fieldset": "content", "default": true },
-        { "key": "show_related", "type": "boolean", "label": "Show “Keep reading” under an article", "fieldset": "content", "default": true }
+        { "key": "show_list_reading_time", "type": "boolean", "label": "Show reading times in lists of stories", "description": "On the front page, sections, writers' pages, search and “Keep reading”.", "fieldset": "latest", "default": false },
+        { "key": "show_reading_time", "type": "boolean", "label": "Show the reading time", "fieldset": "content", "group": "Top of an article", "default": false },
+        { "key": "show_updated_date", "type": "boolean", "label": "Show the updated date", "description": "In place of the published date, once an article has changed more than 7 days after it was published.", "fieldset": "content", "group": "Top of an article", "default": true },
+        { "key": "show_share", "type": "boolean", "label": "Show the sharing row", "fieldset": "content", "group": "Top of an article", "default": true },
+        { "key": "show_author_box", "type": "boolean", "label": "Show the writer", "description": "Only for a writer who has written a bio.", "fieldset": "content", "group": "End of an article", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Show “Keep reading”", "description": "Related stories.", "fieldset": "content", "group": "End of an article", "default": true }
     ],
     "assets": {
         "manifest": "public/build/manifest.json",

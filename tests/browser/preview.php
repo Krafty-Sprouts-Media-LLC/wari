@@ -107,6 +107,15 @@ $app->booted(function ($app) use ($path): void {
             $view->with('authors', array_map(fn (object $one): object => $change($one, ['bio' => 'A sample bio, to see how a writer’s own words sit under their name at the end of an article.']), $view->getData()['authors']));
         }
     });
+    // ?updated=8 shows an article as last changed that many days after it was published.
+    Illuminate\Support\Facades\View::composer('theme::templates.single', function ($view): void {
+        $page = $view->getData()['page'];
+        if (isset($_GET['updated'])) {
+            $on = $page->published->modify('+'.(int) $_GET['updated'].' days');
+            $takes = array_flip(array_column((new ReflectionMethod($page, '__construct'))->getParameters(), 'name'));
+            $view->with('page', (fn () => new self(...array_intersect_key(['updated' => $on, 'updatedText' => $on->format('F j, Y')] + get_object_vars($this), $takes)))->call($page));
+        }
+    });
     // ?sample fills a section, a writer or a search with stories that have pictures, and a section with topics;
     // ?sample=in puts the section under another. Balafama's own lists have few pictures and its categories no topics.
     Illuminate\Support\Facades\View::composer(['theme::templates.archive', 'theme::templates.author', 'theme::templates.search'], function ($view) use ($stories): void {
@@ -146,7 +155,7 @@ $app->booted(function ($app) use ($path): void {
             // ?settings turns every setting the other way, in memory.
             $design = $app->make(App\Domain\Design\SiteDesign::class);
             $now = $design->themeSettings();
-            (fn () => $this->themeSettings = ['copyright' => 'A sample company, LLC', 'publisher' => '', 'show_reading_time' => false, 'show_share' => false, 'show_author_box' => false, 'show_related' => false] + $now)->call($design);
+            (fn () => $this->themeSettings = ['copyright' => 'A sample company, LLC', 'publisher' => '', 'show_list_reading_time' => true, 'show_reading_time' => true, 'show_updated_date' => false, 'show_share' => false, 'show_author_box' => false, 'show_related' => false] + $now)->call($design);
         }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
         if (isset($_GET['bare'])) {
