@@ -11,6 +11,11 @@ const [, heading, rest] = read('CHANGELOG.md').match(/^## (.+)\n([\s\S]*?)(?=\n#
 if (!heading?.startsWith(`${version} - `))
     problems.push(`teme-theme.json says ${version}; the changelog starts at "${heading}".`);
 
+// Teme reads an uploaded ZIP's version from composer.json, and refuses one without it.
+const composer = JSON.parse(read('composer.json')).version;
+if (composer !== version)
+    problems.push(`teme-theme.json says ${version}; composer.json says ${composer ?? 'nothing'}.`);
+
 const tag = process.argv[2];
 if (tag) {
     if (tag !== `v${version}`) problems.push(`The tag is ${tag}; teme-theme.json says ${version}.`);

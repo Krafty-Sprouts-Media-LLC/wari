@@ -23,14 +23,20 @@ The stories and pictures in these are made up.
 
 ## Set it up
 
-1. Add the theme's folder to `TEME_THEME_PATHS`, or install the package, then check it: `php artisan teme:theme:check wari`.
-2. Choose it under **Themes**.
-3. Under **Content › Navigation**, give its places a menu. Each is optional:
+Wari needs Teme 1.23 or newer. It was last tested on Teme 4.0.0. The menu names here are Teme 4's; before Teme 4, Navigation and Regions were under **Content**.
+
+1. In Teme's admin, open **Themes** and choose **Add theme**.
+2. Under **From GitHub**, paste `https://github.com/Krafty-Sprouts-Media-LLC/wari`, choose **Install** and type your password. Or download **Source code (zip)** from the [newest release](https://github.com/Krafty-Sprouts-Media-LLC/wari/releases/latest) and add it under **Upload a ZIP**.
+3. On Wari's card, choose **Preview** to look at it privately, then **Activate**. Visitors see it at once.
+4. Under **Structure › Navigation**, give its places a menu. Each is optional:
    - **Side menu**: your sections. The words in a link's name choose its icon, in English: "Food+Drink" gets a fork and knife. A section's topics go under it.
    - **Publisher line**: your sister sites.
    - **Footer**: pages such as About and Contact.
    - **Follow icons**: links to your social pages.
-4. Under **Content › Regions**, add what you want beside articles, after them and on the front page. An empty place shows nothing.
+5. Under **Structure › Regions**, add what you want beside articles, after them and on the front page. An empty place shows nothing.
+6. Under **Themes › Customise**, change the [settings](#settings).
+
+To work on the theme instead, add its folder to `TEME_THEME_PATHS` and check it with `php artisan teme:theme:check wari`.
 
 ## Places for ads
 

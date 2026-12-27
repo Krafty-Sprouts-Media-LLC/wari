@@ -2,6 +2,11 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.2 - 27/12/2026
+
+- Wari can be installed from a ZIP. Before, Teme refused the ZIP because it didn't say which version it was.
+- The README says how to install Wari from Teme's admin, and uses Teme 4's menu names.
+
 ## 0.1.1 - 24/12/2026
 
 - Menus, labels, buttons and other small text are set in DM Sans, as in the approved design. Version 0.1.0 used Manrope.
