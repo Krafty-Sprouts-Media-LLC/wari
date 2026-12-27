@@ -2,6 +2,10 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.4 - 27/12/2026
+
+- The search in the side menu no longer lists stories as you type: the column is too narrow for them. Press Enter or Search to see the results. On phones, where the search opens across the screen, the suggestions stay.
+
 ## 0.1.3 - 27/12/2026
 
 - An article shows one date: "Updated" and the day, once it has changed more than 7 days after it was published, otherwise the day it was published. Before, it could show both. A new setting turns the updated date off.
