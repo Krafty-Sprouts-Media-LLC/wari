@@ -164,7 +164,11 @@ $app->booted(function ($app) use ($path): void {
         $titles = ['Health Benefits of Unripe Plantain', 'What Is Sulphur Intolerance?', 'How to Get Coffee Stains Out of Carpet', '12 Types of Grass for the Perfect Lawn', 'What to Serve with Lobster'];
         $list = '<section class="list"><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
-        $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside' => $region('<span>300 x 600</span>'), 'ad-list' => $region('<span>728 x 90</span>')];
+        $made = ['beside' => $region($list), 'ad-top' => $region('<span>728 x 90</span>'), 'ad-beside-top' => $region('<span>300 x 250</span>'), 'ad-beside' => $region('<span>300 x 600</span>'), 'ad-after' => $region('<div class="adplacr"><p class="adplacr__label">Advertisement</p>300 x 250</div>'), 'ad-list' => $region('<span>728 x 90</span>')];
+        // ?only=ad-beside keeps one made-up region.
+        if (isset($_GET['only'])) {
+            $made = array_intersect_key($made, [$_GET['only'] => true]);
+        }
         if ($path === '/') {
             // The front page's blocks, as an owner would set them up.
             $block = fn (?string $heading, ?string $slug, int $count, bool $images = true): string => view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $stories($count, $slug), 'images' => $images, 'region' => 'front-sections'])->render();

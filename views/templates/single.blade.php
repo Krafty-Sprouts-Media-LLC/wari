@@ -1,5 +1,5 @@
 {{--
-    An article: its title and byline, its picture, then the text in one column with the most read and an ad beside it.
+    An article: its title and byline, its picture, then the text in one column with an ad under it, and the most read between two ads beside it.
     The picture's place follows its shape. A wide, sharp one is as wide as the text; a square, portrait or small one
     sits beside the title; with none, the title stands alone.
 --}}
@@ -26,6 +26,7 @@
         $side = false;
     @endphp
     @regionHasContent('beside') @php($side = true) @endregionHasContent
+    @regionHasContent('ad-beside-top') @php($side = true) @endregionHasContent
     @regionHasContent('ad-beside') @php($side = true) @endregionHasContent
     <article class="story {{ $shape }}{{ $side ? ' with-side' : '' }}">
         <header class="story-head">
@@ -55,12 +56,14 @@
             @if ($page->tags !== [])
                 <ul class="tags" aria-label="{{ __('Tags') }}">@foreach ($page->tags as $tag)<li><a href="{{ $tag->url }}" rel="tag">{{ $tag->name }}</a></li>@endforeach</ul>
             @endif
+            @include('theme::partials.ad', ['region' => 'ad-after'])
             @includeWhen($themeSettings['show_author_box'] ?? true, 'theme::partials.author-box', ['authors' => $page->authors])
             <x-teme::region name="after-content" />
             @include('theme::partials.comments', ['comments' => $page->comments])
         </div>
         @if ($side)
             <aside class="story-side" aria-label="{{ __('More to read') }}">
+                @include('theme::partials.ad', ['region' => 'ad-beside-top'])
                 <x-teme::region name="beside" />
                 @include('theme::partials.ad', ['region' => 'ad-beside'])
             </aside>

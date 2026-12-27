@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "wari",
     "name": "Wari",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "description": "A calm magazine theme for home and everyday life, with a side menu that stays in view.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -51,12 +51,14 @@
     },
     "regions": {
         "front-sections": { "label": "Front page, under the first stories", "max": 12 },
-        "beside": { "label": "Beside the article, such as most read", "max": 3 },
+        "beside": { "label": "Right column of an article, middle, such as most read", "max": 3 },
         "after-content": { "label": "After the article", "max": 5 },
         "ad-top": { "label": "Top of every page", "group": "Ad placements", "size": "728x90", "max": 3 },
         "ad-front": { "label": "Front page, above the latest stories", "group": "Ad placements", "size": "728x90", "max": 3 },
         "ad-list": { "label": "Between the stories of a list", "group": "Ad placements", "size": "728x90", "max": 3 },
-        "ad-beside": { "label": "Beside the article, computers only", "group": "Ad placements", "size": "300x600", "minWidth": 1191, "max": 3 }
+        "ad-after": { "label": "Under the text of an article", "group": "Ad placements", "size": "300x250", "max": 3 },
+        "ad-beside-top": { "label": "Right column of an article, top (computers only)", "group": "Ad placements", "size": "300x250", "minWidth": 1191, "max": 3 },
+        "ad-beside": { "label": "Right column of an article, bottom, stays in view (computers only)", "group": "Ad placements", "size": "300x600", "minWidth": 1191, "max": 3 }
     },
     "settings": [
         { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },

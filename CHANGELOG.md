@@ -2,6 +2,12 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.5 - 27/12/2026
+
+- Two new places for ads: the top of an article's right column, and under an article's text. The second shows on phones too.
+- The places in the right column are now called top, middle and bottom. What you put in them stays.
+- "Advertisement" shows once above an ad from the Ad Placr plugin, not twice.
+
 ## 0.1.4 - 27/12/2026
 
 - The search in the side menu no longer lists stories as you type: the column is too narrow for them. Press Enter or Search to see the results. On phones, where the search opens across the screen, the suggestions stay.

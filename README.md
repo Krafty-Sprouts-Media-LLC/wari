@@ -45,7 +45,13 @@ To work on the theme instead, add its folder to `TEME_THEME_PATHS` and check it 
 | Top of every page | 728x90, 320x100 on phones | Above the date. Not on plain pages, "page not found", errors or password pages |
 | Front page, above the latest stories | 728x90 | The front page |
 | Between the stories of a list | 728x90 | Sections, writers, tags, dates and search |
-| Beside the article | 300x600 | Computers only. It stays in view while the reader scrolls |
+| Under the text of an article | 300x250 | Every screen, phones included. Before the writer and the comments |
+| Right column of an article, top | 300x250 | Computers only. Above the most read |
+| Right column of an article, bottom | 300x600 | Computers only. It stays in view while the reader scrolls |
+
+Fill the top of the right column, the bottom, or both. An empty place takes no room. The right column shows on screens from 1191 pixels wide.
+
+For an ad between two paragraphs, use an ads plugin: that place belongs to the article, not the theme.
 
 ## Setting up the front page
 

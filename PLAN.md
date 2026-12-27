@@ -78,3 +78,4 @@ Nothing.
 - **The screenshots** use made-up stories and drawings, because the repository is public.
 - **The menu font is DM Sans**, as in the design, from 0.1.1. Version 0.1.0 went out with Manrope.
 - **"Advertisement"** is written over each ad.
+- **The right column has an ad at its top and another at its bottom**, from 0.1.5, and there is one under the text, which phones show too. That one is 300x250 because the text column is too narrow for 728x90.

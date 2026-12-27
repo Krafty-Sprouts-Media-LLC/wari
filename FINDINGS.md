@@ -11,6 +11,9 @@ What Wari needed from Teme and didn't find, and what it does until that changes.
 | [teme#1413](https://github.com/temecms/teme/issues/1413) | A Featured posts card can't leave out stories already on the page, so a section's newest story can also be the lead, a pick or among the latest | Nothing. The owner can choose a block's stories by hand | `views/cards/featured-posts.blade.php` |
 | [teme#1403](https://github.com/temecms/teme/issues/1403) | A theme's Featured posts view isn't told which category the card lists | Links the heading to a story's section when the two have the same name | `views/cards/featured-posts.blade.php` |
 | [teme#1414](https://github.com/temecms/teme/issues/1414) | A topic's page is given its section but not the section's other topics | Shows the section and the topic itself | `views/templates/archive.blade.php` |
+| [teme#1870](https://github.com/temecms/teme/issues/1870) | A story in a list has no updated date | Lists show the published date; only the article says "Updated" | `views/partials/feature.blade.php` |
+| [teme#1871](https://github.com/temecms/teme/issues/1871) | Any small fix moves an article's updated date | Nothing. The owner can turn the updated date off | `views/templates/single.blade.php` |
+| [teme#1444](https://github.com/temecms/teme/issues/1444) | After a theme update, pages stored by the old version can still be served, for up to an hour | Nothing. The owner clears Teme's page cache after updating | |
 
 ## Good to know
 
