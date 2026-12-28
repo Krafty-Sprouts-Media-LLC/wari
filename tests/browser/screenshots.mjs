@@ -50,7 +50,7 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
     const all = (query) => [...document.querySelectorAll(query)];
     let story = 0;
     const blocks = ['House & Home', 'Food+Drink', 'Most read', 'Garden+Plants', 'Machine+Tools'];
-    all('.teme-region-front-sections .block-head').forEach((head, n) => {
+    all('[class*='teme-region-front-'] .block-head').forEach((head, n) => {
         const name = blocks[n % blocks.length];
         const title = head.querySelector('h2');
         title.textContent = title.dataset.name = name;

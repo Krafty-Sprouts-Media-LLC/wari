@@ -1,12 +1,16 @@
 {{--
     A Featured posts card, given $heading, $items, $images and $region. On the front page its shape follows how many
     stories it holds: one is a band, two or three are a row, four or more open with a large one. With pictures switched
-    off it is a numbered list, as for the most read. Anywhere else it is a short list with small pictures.
+    off it is a numbered list, as for the most read. A named place on the front page keeps its own shape: every story in
+    the wide place is a band, the most read are always a numbered list, and a row has no large story. Anywhere else it is
+    a short list with small pictures.
     A heading that is the name of a story's section links to that section.
 --}}
 @php
-    $front = $region === 'front-sections';
+    $front = str_starts_with((string) $region, 'front-');
+    $images = $images && $region !== 'front-read';
     $many = count($items);
+    $wide = $region === 'front-wide' && $images;
     $name = mb_strtolower(trim((string) $heading));
     $section = null;
     foreach ($front && $images && $many > 1 ? $items : [] as $item) {
@@ -15,15 +19,20 @@
             break;
         }
     }
-    $opener = $front && $images && ($many === 1 || $many > 3) ? $items[0] : null;
-    $rest = $opener === null ? $items : array_slice($items, 1);
-    $pictures = array_filter($rest, fn ($item) => $item->image !== null) !== [];
-    $across = match (true) {
-        count($rest) % 3 === 0 => 3,
-        count($rest) % 4 === 0 => 4,
-        count($rest) === 2 => 2,
-        default => 3,
+    $opener = $front && $images && ! $wide && ($many === 1 || ($many > 3 && ! str_starts_with($region, 'front-row-')) || ($many > 2 && $region === 'front-large')) ? $items[0] : null;
+    $rest = match (true) {
+        $wide => [],
+        $opener === null => $items,
+        default => array_slice($items, 1),
     };
+    $pictures = array_filter($rest, fn ($item) => $item->image !== null) !== [];
+    // Rows of three. One or two left over come first, as a wider row, so no row ends with a hole.
+    $first = match (count($rest) % 3) {
+        1 => min(4, count($rest)),
+        2 => 2,
+        default => 0,
+    };
+    $rows = array_filter([$first => array_slice($rest, 0, $first), 3 => array_slice($rest, $first)]);
 @endphp
 <section class="{{ $front ? 'block' : 'list' }}">
     @if ($heading !== null)
@@ -34,16 +43,19 @@
         @endif
     @endif
     @if ($front && $images)
+        @foreach ($wide ? $items : [] as $item)
+            @include('theme::partials.feature', ['item' => $item, 'look' => 'band', 'level' => $heading === null ? 2 : 3])
+        @endforeach
         @if ($opener !== null)
             @include('theme::partials.feature', ['item' => $opener, 'look' => $many === 1 ? 'band' : 'opener', 'level' => $heading === null ? 2 : 3])
         @endif
-        @if ($rest !== [])
+        @foreach ($rows as $across => $row)
             <div class="grid across-{{ $across }}">
-                @foreach ($rest as $item)
+                @foreach ($row as $item)
                     @include('theme::partials.card', ['item' => $item, 'level' => $heading === null ? 2 : 3, 'pictures' => $pictures])
                 @endforeach
             </div>
-        @endif
+        @endforeach
     @elseif ($items !== [])
         <{{ $images ? 'ul' : 'ol' }}{!! $front ? ' class="ranked"' : '' !!}>
             @foreach ($items as $item)

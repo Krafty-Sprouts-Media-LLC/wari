@@ -16,8 +16,9 @@ What Wari needed from Teme and didn't find, and what it does until that changes.
 | [teme#1444](https://github.com/temecms/teme/issues/1444) | After a theme update, pages stored by the old version can still be served, for up to an hour | Nothing. The owner clears Teme's page cache after updating | |
 | [teme#1888](https://github.com/temecms/teme/issues/1888) | A theme can offer a setting for choosing categories, but can't get their stories | The owner adds a Featured posts card for each section of the front page | `views/templates/latest.blade.php` |
 | [teme#1891](https://github.com/temecms/teme/issues/1891) | A section's page leaves out the stories filed under its topics | Nothing. A story shows on both only when it is filed under both | `views/templates/archive.blade.php` |
-| Not filed yet | An article is given its writer's name, bio and picture but not their role | The box about a writer shows no role | `views/partials/author-box.blade.php` |
-| Not filed yet | Nobody but the person themself can set their role or picture, not even an administrator | Shows initials, and lists people with no role as writers | `views/partials/people.blade.php` |
+| [teme#1905](https://github.com/temecms/teme/issues/1905) | A card in a region can't be hidden and kept, only removed | Nothing. The owner removes it and builds it again | |
+| [teme#1904](https://github.com/temecms/teme/issues/1904) | An article is given its writer's name, bio and picture but not their role | The box about a writer shows no role | `views/partials/author-box.blade.php` |
+| [teme#1903](https://github.com/temecms/teme/issues/1903) | Nobody but the person themself can set their role or picture, not even an administrator | Shows initials, and lists people with no role as writers | `views/partials/people.blade.php` |
 
 ## Good to know
 

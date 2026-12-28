@@ -24,6 +24,6 @@
         </div>
     </article>
     @if ($isFront)
-        <x-teme::region name="front-sections" />
+        @include('theme::partials.front-blocks')
     @endif
 @endsection

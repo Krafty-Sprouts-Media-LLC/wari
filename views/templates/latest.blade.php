@@ -1,7 +1,8 @@
 {{--
     The front page, and the posts page when the front page is a page of its own. Page 1 opens with the lead and three
-    stories beside it (the pinned ones are the editor's picks; with none pinned, the next newest), then the blocks the
-    owner sets up, then the latest stories, last because that list goes on. Later pages are the list alone.
+    stories beside it (the pinned ones are the editor's picks; with none pinned, the next newest), then the parts the
+    owner fills, then the latest stories, last because that list goes on. Later pages are the list alone. With the
+    stories beside the lead switched off, they join the latest stories, so none is lost.
 --}}
 @extends('theme::layouts.base')
 
@@ -9,11 +10,15 @@
     @php
         $pinned = $page->featured !== [];
         $beside = match (true) {
-            $page->lead === null => [],
+            $page->lead === null || ! ($themeSettings['show_front_picks'] ?? true) => [],
             $pinned => $page->featured,
             default => array_slice($page->feed->items, 0, 3),
         };
-        $stories = $pinned ? $page->feed->items : array_slice($page->feed->items, count($beside));
+        $stories = match (true) {
+            ! $pinned => array_slice($page->feed->items, count($beside)),
+            $beside === [] => [...$page->featured, ...$page->feed->items],
+            default => $page->feed->items,
+        };
         $number = $page->feed->pagination->current;
         $title = $isFront ? __('Latest stories') : ($page->feed->subject?->title ?? __('Latest stories'));
     @endphp
@@ -39,7 +44,7 @@
             @endif
         </div>
         @if ($isFront)
-            <x-teme::region name="front-sections" />
+            @include('theme::partials.front-blocks')
             @include('theme::partials.ad', ['region' => 'ad-front'])
         @endif
     @endif

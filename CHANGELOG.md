@@ -2,6 +2,14 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.4.0 - 28/12/2026
+
+- **Switches for the front page.** Under Themes › Customise, each of these can be turned off: the stories beside the first one, three rows of stories, a wide story, a large section and the most read. All start on. One turned off keeps what you put in it.
+- **A named place for each part** in Structure › Regions, in the order they stand on the page. The new places are empty until you fill them, and an empty one shows nothing.
+- What you already had under the first stories stays where it is, above the new parts.
+- With the stories beside the first one turned off, they join the latest stories, so none is lost.
+- A block whose stories don't divide by three no longer ends with a hole.
+
 ## 0.3.0 - 28/12/2026
 
 - **A Team layout for pages.** Choose Team as a page's template and it lists the people who write for the site: those with a role in their profile first and large, then the other writers. Only people who have written a bio are shown. This needs Teme 3.1.

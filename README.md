@@ -81,14 +81,20 @@ It needs Teme 3.1 or newer.
 
 The first story is the newest one you pinned, and the next three pinned are the editor's picks. With nothing pinned, the newest stories are used.
 
-Under them come your own blocks. Add Featured posts cards to the region "Front page, under the first stories". What a block looks like depends on how many stories it holds:
+Under them come six parts, in this order. Fill each under **Structure › Regions › Front page**: add a Featured posts card to its place and choose a category or the stories. An empty place shows nothing.
 
-| Stories | What it looks like |
-|---|---|
-| 1 | A wide coloured band. Leave the heading empty |
-| 2 or 3 | A row of cards |
-| 4 or more | One large story, then the rest as cards |
-| Any number, with pictures off | A numbered list. Choose the stories yourself: Wari doesn't count reads |
+| Place | What it looks like | Stories to choose |
+|---|---|---|
+| First row | Stories side by side | 3 |
+| Wide story | A coloured band. Leave the heading empty | 1 |
+| Large section | One big story, then the rest as cards | 4 |
+| Most read | A numbered list. Choose the stories yourself: Wari doesn't count reads | 5 |
+| Second row | Stories side by side | 3 |
+| Third row | Stories side by side | 3 |
+
+Turn a part off under **Themes › Customise**, in the group **Front page**. It keeps what is in it. The latest stories always show, last, because they lead to the older pages.
+
+For more blocks, use the place **Under the first stories**, which stands above the first row. There a block's shape follows how many stories it holds: 1 is a band, 2 or 3 a row, 4 or more open with a large one, and with pictures off it is a numbered list.
 
 Give a block the same name as its section, such as House & Home, and it gets a link to all of that section's stories.
 
@@ -99,6 +105,8 @@ Give a block the same name as its section, such as House & Home, and it gets a l
 | Publisher | The name in "A … publication" at the top. Leave it empty to show none |
 | Show the site's name beside the logo | For a logo that is only a mark |
 | Copyright name | The name after © at the foot. Leave it empty to use the site's name |
+| Stories beside the first one | The editor's picks, or the next newest. Off, they join the latest stories |
+| First row, Wide story, Large section, Most read, Second row, Third row | Each part of the front page, on or off. See [Setting up the front page](#setting-up-the-front-page) |
 | Show reading times in lists of stories | On the front page, sections, writers' pages, search and "Keep reading". Off to begin with |
 | Show the reading time | At the top of an article. Off to begin with |
 | Show the updated date | An article shows one date. Once it has changed more than 7 days after it was published, that date is "Updated" and the day it changed. Off, it is always the published date |

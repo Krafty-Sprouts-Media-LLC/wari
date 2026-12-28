@@ -5,7 +5,7 @@
 // cache is off. ?bare leaves the made-up regions out and shows the front page's
 // real newest stories; ?unpinned shows a front page with no pinned stories;
 // ?sample fills a list's page with samples;
-// ?settings turns the theme's settings the other way.
+// ?settings turns the theme's settings the other way; ?off=picks,row_1 switches parts of the front page off.
 // The way in is Livery's. It uses Teme's own classes, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -178,6 +178,12 @@ $app->booted(function ($app) use ($path): void {
             $now = $design->themeSettings();
             (fn () => $this->themeSettings = ['copyright' => 'A sample company, LLC', 'publisher' => '', 'show_list_reading_time' => true, 'show_reading_time' => true, 'show_updated_date' => false, 'show_share' => false, 'show_author_box' => false, 'show_related' => false] + $now)->call($design);
         }
+        if (isset($_GET['off'])) {
+            // ?off=row_1,wide switches those parts of the front page off, in memory.
+            $design = $app->make(App\Domain\Design\SiteDesign::class);
+            $now = $design->themeSettings();
+            (fn () => $this->themeSettings = array_fill_keys(array_map(fn (string $part): string => 'show_front_'.$part, explode(',', $_GET['off'])), false) + $now)->call($design);
+        }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
         if (isset($_GET['bare'])) {
             return;
@@ -192,8 +198,16 @@ $app->booted(function ($app) use ($path): void {
         }
         if ($path === '/') {
             // The front page's blocks, as an owner would set them up.
-            $block = fn (?string $heading, ?string $slug, int $count, bool $images = true): string => view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $stories($count, $slug), 'images' => $images, 'region' => 'front-sections'])->render();
-            $made['front-sections'] = $region($block('Beauty+Style', 'beauty-style', 3).$block(null, 'home-garden', 1).$block('Nutrition', 'nutrition', 4).$block('Most read', 'nature', 5, false).$block('Fitness', 'fitness', 5).$block('Parenting', 'parenting', 2));
+            $block = fn (string $place, ?string $heading, ?string $slug, int $count, bool $images = true): string => view('theme::cards.featured-posts', ['heading' => $heading, 'items' => $stories($count, $slug), 'images' => $images, 'region' => $place])->render();
+// ?count=N gives every part that many stories; ?empty leaves every part empty; ?own fills the owner's own blocks too.
+            $many = (int) ($_GET['count'] ?? 0);
+            $parts = ['front-row-1' => ['Beauty+Style', 'beauty-style', 3], 'front-wide' => [null, 'home-garden', 1], 'front-large' => ['Nutrition', 'nutrition', 4], 'front-read' => ['Most read', 'nature', 5], 'front-row-2' => ['Fitness', 'fitness', 3], 'front-row-3' => ['Parenting', 'parenting', 3]];
+            foreach (isset($_GET['empty']) ? [] : $parts as $place => [$heading, $slug, $count]) {
+                $made[$place] = $region($block($place, $heading, $slug, $many ?: $count));
+            }
+            if (isset($_GET['own'])) {
+                $made['front-sections'] = $region($block('front-sections', 'Fitness', 'fitness', 5).$block('front-sections', 'Most read', 'nature', 5, false));
+            }
             $made['ad-front'] = $region('<span>728 x 90</span>');
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));

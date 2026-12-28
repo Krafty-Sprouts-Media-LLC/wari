@@ -59,7 +59,8 @@ Nothing.
 - **The section's name over an article's title** is left out. The trail above it, Home / House & Home, already says it.
 - **Topics in the side menu** show under a section while the reader is in it, when the menu has them.
 - **On phones, what stands beside an article** comes after it, so the most read isn't lost. The ad there is for computers only.
-- **The front page's blocks** are Featured posts cards the owner adds, and each one's shape follows how many stories it holds. `README.md` has the table.
+- **The front page's parts** are six named places in the design's order, each with a switch, from 0.4.0. The owner fills them with Featured posts cards, because a theme can't list a category chosen in its settings yet ([teme#1888](https://github.com/temecms/teme/issues/1888)). The place from 0.1.0, under the first stories, stays above them. The demo is `design/front/`.
+- **Latest stories has no switch**, because it leads to the older pages. It says "stories", as Wari does everywhere; "Latest posts" is Teme's own name for its group of settings.
 - **"All House & Home"** shows when a block's heading is the name of its stories' section. Any other heading has no link, so a link never leads somewhere the heading doesn't say.
 - **The editor's picks** are the pinned stories: the newest pinned one leads, the next three are the picks. With none pinned, the newest story leads and the next three stand beside it as "Also new".
 - **The front page's second ad** sits above the latest stories. An ad between two blocks would be a card in that region.
@@ -71,7 +72,7 @@ Nothing.
 - **On a tag's page the ad for lists comes after the list**, not in the middle as in the design: beside the right column it would be cut.
 - **The Team page and the box about a writer** are designed in `design/writers/`, from 0.3.0. A person's role decides whether they are team or writer, because Teme doesn't say who is staff. The box can't show a role: Teme gives it to the Team page only (`FINDINGS.md`).
 - **A section page with a block for each topic** is designed (`design/archive/section-topics.html`) and waits for [teme#1888](https://github.com/temecms/teme/issues/1888).
-- **A page used as the front page** is followed by the front page's blocks.
+- **A page used as the front page** is followed by the front page's parts.
 - **The comment form is Teme's own**, only styled, so its order (comment first, then name and email) and its words follow Teme.
 - **Comments have no pictures.** A comment by the article's writer says "Writer of this story".
 - **On phones, replies step in once.** Deeper ones stay at that step, and "In reply to" says who they answer.

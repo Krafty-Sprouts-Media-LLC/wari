@@ -1487,6 +1487,9 @@
     .band .feature-words {
         padding: 28px;
     }
+    .band + .band {
+        margin-top: 26px;
+    }
     .opener {
         display: grid;
         gap: 18px;
