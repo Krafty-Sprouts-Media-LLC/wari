@@ -44,14 +44,26 @@ To work on the theme instead, add its folder to `TEME_THEME_PATHS` and check it 
 |---|---|---|
 | Top of every page | 728x90, 320x100 on phones | Above the date. Not on plain pages, "page not found", errors or password pages |
 | Front page, above the latest stories | 728x90 | The front page |
-| Between the stories of a list | 728x90 | Sections, writers, tags, dates and search |
+| Between the stories of a list | 728x90 | Sections, topics, writers and search. After the list on tags and dates |
 | Under the text of an article | 300x250 | Every screen, phones included. Before the writer and the comments |
-| Right column of an article, top | 300x250 | Computers only. Above the most read |
-| Right column of an article, bottom | 300x600 | Computers only. It stays in view while the reader scrolls |
+| Right column, top | 300x250 | Articles and tags, computers only. Above the most read |
+| Right column, bottom | 300x600 | Computers only. It stays in view while the reader scrolls |
 
 Fill the top of the right column, the bottom, or both. An empty place takes no room. The right column shows on screens from 1191 pixels wide.
 
 For an ad between two paragraphs, use an ads plugin: that place belongs to the article, not the theme.
+
+## Sections, tags and dates
+
+Nothing to set up: the page follows what the list is about.
+
+| Page | What it looks like |
+|---|---|
+| A section | One large story with two beside it, buttons for its topics, then rows |
+| A topic inside a section | One wide story, then rows of three and four |
+| A tag | A list to read down, with how each story opens |
+| A year or a month | Grouped by month, or by day |
+| Page 2 onwards | A short list with small pictures |
 
 ## Setting up the front page
 

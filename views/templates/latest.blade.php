@@ -48,7 +48,11 @@
             @if ($isFront)
                 <div class="block-head"><h2 id="latest-h">{{ $title }}@if ($number > 1)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h2></div>
             @endif
-            @include('theme::partials.stories', ['items' => $stories, 'level' => $isFront ? 3 : 2])
+            @if ($number > 1)
+                @include('theme::partials.small-rows', ['items' => $stories, 'level' => $isFront ? 3 : 2, 'two' => true, 'ad' => true])
+            @else
+                @include('theme::partials.stories', ['items' => $stories, 'level' => $isFront ? 3 : 2])
+            @endif
         </section>
     @elseif ($page->lead === null)
         <p class="nothing">{{ __('Nothing published yet.') }}</p>

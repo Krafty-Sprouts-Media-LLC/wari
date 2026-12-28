@@ -2,6 +2,20 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.2.0 - 28/12/2026
+
+Each kind of list now has a page of its own. Before, they were nearly the same page.
+
+- **Sections** open with one large story and two beside it. The topic buttons say how many stories each topic has.
+- **Topics** inside a section open with one wide story, then rows of three and four.
+- **Tags** are a list to read down, with how each story opens. On a computer, the ads of the right column stand beside it.
+- **Years and months** are grouped: a year by month, each leading to that month's page, and a month by day.
+- **Page 2 onwards** of a section, a topic and the latest stories is a short list with small pictures, for finding a story.
+- A tag, topic or section with fewer than four stories also shows the site's three newest.
+- When nobody wrote a summary, sections, topics and tags show the story's opening words. This needs Teme 3.1.
+- On phones, a long section name on the front page no longer pushes the page sideways.
+- One or two stories left at the end of a list share the row, without a hole beside them.
+
 ## 0.1.5 - 27/12/2026
 
 - Two new places for ads: the top of an article's right column, and under an article's text. The second shows on phones too.

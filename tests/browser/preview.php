@@ -117,23 +117,28 @@ $app->booted(function ($app) use ($path): void {
         }
     });
     // ?sample fills a section, a writer or a search with stories that have pictures, and a section with topics;
-    // ?sample=in puts the section under another. Balafama's own lists have few pictures and its categories no topics.
-    Illuminate\Support\Facades\View::composer(['theme::templates.archive', 'theme::templates.author', 'theme::templates.search'], function ($view) use ($stories): void {
+    // ?sample=in puts the section under another, ?sample=tag shows it as a tag, ?sample=few as a tag with two stories,
+    // and &count=7 gives any of them that many. Balafama's own lists have few pictures and its categories no topics.
+    Illuminate\Support\Facades\View::composer(['theme::templates.archive', 'theme::templates.date', 'theme::templates.author', 'theme::templates.search'], function ($view) use ($stories): void {
         $page = $view->getData()['page'];
         if (! isset($_GET['sample']) || $page->subject === null) {
             return;
         }
         $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
-        $items = $stories(12, 'health');
-        $new = ['items' => $items];
-        if ($page->subject->kind === 'term') {
-            $term = fn (string $name): object => new App\Domain\Site\ViewModels\TermLink($name, '/category/health/', 'category');
+        $items = $stories(max(1, min(12, (int) ($_GET['count'] ?? ($_GET['sample'] === 'few' ? 2 : 12)))), 'health');
+        $new = ['items' => $items, 'total' => count($items)] + (count($items) < 12 ? ['pagination' => new App\Domain\Site\ViewModels\Pagination(1, 1, null, null)] : []);
+        if ($page->subject->kind === 'term' && in_array($_GET['sample'], ['tag', 'few'], true)) {
+            $new['subject'] = $change($page->subject, ['title' => 'A sample tag', 'taxonomy' => 'tag', 'description' => null, 'parent' => null, 'children' => []]);
+        } elseif ($page->subject->kind === 'term') {
+            $term = fn (string $name): object => new App\Domain\Site\ViewModels\TermLink($name, '/category/health/', 'category', fn (): int => 24);
             $in = $_GET['sample'] === 'in';
             $new['subject'] = $change($page->subject, ['description' => 'A sample description, to see where a section says what it is about.', 'parent' => $in ? $term('House & Home') : null, 'children' => $in ? [] : array_map($term, ['Cleaning+Organizing', 'Design+Decorating', 'Real Estate', 'Rooms'])]);
         } elseif ($page->subject->kind === 'author') {
             $new['subject'] = $change($page->subject, ['role' => 'A sample role', 'description' => 'A sample introduction, to see how a writer’s own words sit beside their picture when they run to two lines.']);
         } elseif ($page->search !== null) {
-            $items[2] = $change($items[2], ['image' => null]);
+            if (isset($items[2])) {
+                $items[2] = $change($items[2], ['image' => null]);
+            }
             $new['search'] = $change($page->search, ['results' => array_map(fn (object $item): object => new App\Domain\Site\ViewModels\SearchResult($item, 'A sample line from the story with a <mark>matching</mark> word in it.'), $items)]);
         }
         $view->with('page', $change($page, $new));

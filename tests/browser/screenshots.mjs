@@ -58,15 +58,18 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
         if (link) link.textContent = `All ${name}`;
     });
     for (const time of all('main time')) time.textContent = 'December 24, 2026';
-    for (const item of all('.feature, .pick, .card, .result, .ranked li, .list li')) {
+    for (const item of all('.feature, .pick, .card, .result, .row, .ranked li, .list li')) {
         const n = story++;
         const section = topic ?? sections[n % sections.length];
         for (const link of item.querySelectorAll('h2 a, h3 a, :scope > a')) link.textContent = titles[n % titles.length];
         const block = item.closest('.block:not(.latest)')?.querySelector('.block-head h2')?.dataset.name;
         for (const label of item.querySelectorAll('.kicker')) label.textContent = block ?? section;
+        // In its own section a story doesn't name it again.
+        if (topic) for (const label of item.querySelectorAll('.meta')) label.remove();
         for (const picture of item.querySelectorAll('img')) picture.replaceWith(Object.assign(new Image(), { src: pictures[n % pictures.length], alt: '' }));
         for (const name of item.querySelectorAll('.credit b')) name.textContent = 'The Home Desk';
         const heading = item.querySelector('.feature-words h2, .feature-words h3');
+        for (const own of item.querySelectorAll('.deck, .snippet')) own.textContent = words[0];
         if (heading && !item.querySelector('.deck')) heading.insertAdjacentHTML('afterend', `<p class="deck">${words[0]}</p>`);
     }
     for (const brand of all('.brand')) { brand.textContent = 'Home & Garden'; brand.style.setProperty('--n', 13.8); }
@@ -94,6 +97,7 @@ const dress = ({ pictures, titles, sections, words, topic }) => {
         head.querySelector('.title').textContent = topic;
         head.querySelector('.about').textContent = 'Arranging, fixing, cleaning and decorating the place you live.';
         head.querySelector('.crumbs [aria-current]').textContent = topic;
+        all('.topics small').forEach((count, n) => { count.textContent = [39, 34, 219, 20][n % 4]; });
     }
 };
 

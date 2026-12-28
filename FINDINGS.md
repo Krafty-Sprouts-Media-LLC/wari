@@ -14,6 +14,8 @@ What Wari needed from Teme and didn't find, and what it does until that changes.
 | [teme#1870](https://github.com/temecms/teme/issues/1870) | A story in a list has no updated date | Lists show the published date; only the article says "Updated" | `views/partials/feature.blade.php` |
 | [teme#1871](https://github.com/temecms/teme/issues/1871) | Any small fix moves an article's updated date | Nothing. The owner can turn the updated date off | `views/templates/single.blade.php` |
 | [teme#1444](https://github.com/temecms/teme/issues/1444) | After a theme update, pages stored by the old version can still be served, for up to an hour | Nothing. The owner clears Teme's page cache after updating | |
+| [teme#1888](https://github.com/temecms/teme/issues/1888) | A theme can offer a setting for choosing categories, but can't get their stories | The owner adds a Featured posts card for each section of the front page | `views/templates/latest.blade.php` |
+| [teme#1891](https://github.com/temecms/teme/issues/1891) | A section's page leaves out the stories filed under its topics | Nothing. A story shows on both only when it is filed under both | `views/templates/archive.blade.php` |
 
 ## Good to know
 

@@ -67,7 +67,9 @@ Nothing.
 - **A list's first row is wider** when its stories don't divide by three, so no row ends with a gap. Teme gives twelve to a page, and a section's first page shows one of them large.
 - **Inside a topic**, the buttons under the title are the section above it and the topic itself. The design showed the topic's neighbours too; Teme doesn't give them (`FINDINGS.md`).
 - **A search with no matches** has no "Popular right now", because Teme counts no reads and gives a search no other stories.
-- **Tag, date and content type pages** look like a section's page.
+- **Each kind of list has its own shape**, from 0.2.0: a section opens with three stories, a topic with one, a tag is read down, and dates are grouped. A content type's own page looks like a section's. The design is in `design/archive/`.
+- **On a tag's page the ad for lists comes after the list**, not in the middle as in the design: beside the right column it would be cut.
+- **A section page with a block for each topic** is designed (`design/archive/section-topics.html`) and waits for [teme#1888](https://github.com/temecms/teme/issues/1888).
 - **A page used as the front page** is followed by the front page's blocks.
 - **The comment form is Teme's own**, only styled, so its order (comment first, then name and email) and its words follow Teme.
 - **Comments have no pictures.** A comment by the article's writer says "Writer of this story".
