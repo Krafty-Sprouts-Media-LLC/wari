@@ -63,7 +63,7 @@ If a preview page comes out in another theme, load it again: something in Teme r
 
 1. Every change but documentation is a new version, with a `CHANGELOG.md` heading for it and the same version in `teme-theme.json` and `composer.json`. Teme refuses an uploaded ZIP whose `composer.json` has no version.
 2. Ordinary commits may be pushed at any time. **A release waits for the owner's yes, every time.**
-3. On the yes: date the heading (`## 1.2.3 - dd/MM/yyyy`), commit, push, then `git tag -a v1.2.3 -m "Wari 1.2.3"` and push the tag. The workflow checks it and publishes the release. Never move or delete a pushed tag.
+3. On the yes: date the heading (`## 1.2.3 - dd/MM/yyyy`), commit, push, wait until the Checks workflow passes on `main`, then `git tag -a v1.2.3 -m "Wari 1.2.3"` and push the tag. The workflow checks it and publishes the release. Never move or delete a pushed tag.
 4. Check that the release is there, and update `PLAN.md`. Listing it in Teme's directory is a separate yes.
 
 ## Talking to the owner
