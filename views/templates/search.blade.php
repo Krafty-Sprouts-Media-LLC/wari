@@ -12,9 +12,9 @@
     <header class="page-head">
         @include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs])
         <h1 class="title">{{ __('Search') }}@if ($page->pagination->current > 1)<span class="of">{{ __('Page :number', ['number' => $page->pagination->current]) }}</span>@endif</h1>
-        @include('theme::partials.seek', ['id' => 'page-search', 'value' => $search?->query ?? '', 'label' => __('Search stories')])
+        @include('theme::partials.seek', ['id' => 'page-search', 'value' => $search?->query ?? '', 'label' => __('Search articles')])
         @if (! $asked)
-            <p class="found">{{ __('Type a word above to search every story.') }}</p>
+            <p class="found">{{ __('Type a word above to search every article.') }}</p>
         @elseif ($search->results !== [])
             <p class="found" role="status">{{ $search->totalCapped ? __('More than :count results for “:query”', ['count' => $count($search->total), 'query' => $search->query]) : ($search->total === 1 ? __('1 result for “:query”', ['query' => $search->query]) : __(':count results for “:query”', ['count' => $count($search->total), 'query' => $search->query])) }}</p>
         @endif

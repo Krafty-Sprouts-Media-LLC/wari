@@ -6,7 +6,7 @@
     $shown = array_filter($writers, fn ($writer) => trim((string) ($writer->person->bio ?? '')) !== '');
     $team = array_filter($shown, fn ($writer) => trim((string) ($writer->role ?? '')) !== '');
     $others = array_filter($shown, fn ($writer) => trim((string) ($writer->role ?? '')) === '');
-    $stories = fn (int $count, string $name): string => $count === 1 ? __('1 story by :name', ['name' => $name]) : __('All :count stories by :name', ['count' => number_format($count), 'name' => $name]);
+    $stories = fn (int $count, string $name): string => $count === 1 ? __('1 article by :name', ['name' => $name]) : __('All :count articles by :name', ['count' => number_format($count), 'name' => $name]);
 @endphp
 @if ($team !== [])
     <div class="team">

@@ -5,7 +5,7 @@
 @section('main')
     <header class="page-head lost">
         <h1 class="title">{{ __('We can’t find that page') }}</h1>
-        <p class="about">{{ __('The address may be wrong, or the story may have moved. Search for it, or pick a section from the menu.') }}</p>
+        <p class="about">{{ __('The address may be wrong, or the article may have moved. Search for it, or pick a section from the menu.') }}</p>
         @include('theme::partials.seek', ['id' => 'lost-search', 'value' => '', 'label' => __('What were you looking for?')])
     </header>
     @php($stories = array_slice($page->latest, 0, 3))

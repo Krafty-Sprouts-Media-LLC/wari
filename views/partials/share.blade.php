@@ -7,8 +7,8 @@
         'pinterest' => ['Pinterest', 'https://www.pinterest.com/pin/create/button/?url='.rawurlencode($address).'&description='.rawurlencode($title)],
     ];
 @endphp
-<div class="share" role="group" aria-label="{{ __('Share this story') }}">
-    <span aria-hidden="true">{{ __('Share this story') }}</span>
+<div class="share" role="group" aria-label="{{ __('Share this article') }}">
+    <span aria-hidden="true">{{ __('Share this article') }}</span>
     @foreach ($to as $network => [$name, $link])
         <a href="{{ $link }}" target="_blank" rel="noopener nofollow">@include('theme::partials.mark', ['network' => $network])<span class="sr-only">{{ __('Share on :name', ['name' => $name]) }}</span></a>
     @endforeach

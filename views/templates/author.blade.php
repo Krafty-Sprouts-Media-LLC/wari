@@ -31,7 +31,7 @@
         <p class="nothing">{{ __('Nothing here yet.') }}</p>
     @else
         <section class="block" aria-labelledby="stories-h">
-            <div class="block-head"><h2 id="stories-h">{{ __('Stories by :name', ['name' => $writer->title]) }}@if (! $first)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h2></div>
+            <div class="block-head"><h2 id="stories-h">{{ __('Articles by :name', ['name' => $writer->title]) }}@if (! $first)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h2></div>
             @include('theme::partials.stories', ['items' => $page->items, 'level' => 3, 'plain' => true])
         </section>
     @endif

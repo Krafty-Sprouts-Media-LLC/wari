@@ -5,7 +5,7 @@
     @endif
     <p class="c-who">
         <span class="c-name" id="c-{{ $comment->id }}-by">@if ($comment->url !== null)<a href="{{ $comment->url }}" rel="ugc nofollow">{{ $comment->name }}</a>@else{{ $comment->name }}@endif</span>
-        @if ($comment->byAuthor)<span class="c-writer">{{ __('Writer of this story') }}</span>@endif
+        @if ($comment->byAuthor)<span class="c-writer">{{ __('Writer of this article') }}</span>@endif
         @if ($comment->pending)
             <time id="c-{{ $comment->id }}-at" datetime="{{ $comment->iso }}">{{ $comment->dateText }}</time>
         @else

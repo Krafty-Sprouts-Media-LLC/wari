@@ -2,6 +2,12 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.4.1 - 28/12/2026
+
+- **Wari now says "articles" instead of "stories"** everywhere: headings such as Latest articles, the counts, the share and search labels, and the names of the settings and places. Your settings and what you put in each place stay as they are.
+- On small phones, a wide ad inside an article no longer lets the page slide sideways. It now stands in the middle of the screen.
+- The space around an ad has no grey box any more. It showed whenever an ad was smaller than its space.
+
 ## 0.4.0 - 28/12/2026
 
 - **Switches for the front page.** Under Themes › Customise, each of these can be turned off: the stories beside the first one, three rows of stories, a wide story, a large section and the most read. All start on. One turned off keeps what you put in it.

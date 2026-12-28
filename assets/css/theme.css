@@ -566,7 +566,7 @@
         background: var(--chosen);
     }
 
-    /* Ads: the word Advertisement, and the space held before one arrives */
+    /* Ads: the word Advertisement, and the space held before one arrives. The space has no colour: an ad is often smaller than it. */
     .ad {
         display: grid;
         justify-items: center;
@@ -583,11 +583,18 @@
         place-items: center;
         max-width: 100%;
         overflow: hidden;
-        background: var(--ad);
     }
     /* The Ad Placr plugin writes the word itself; here it is already above the space. */
     .ad-space .adplacr__label {
         display: none !important;
+    }
+    /* The ads it puts in an article can be 360px wide, wider than the text of a small phone: they get the whole screen. */
+    @media (max-width: 640px) {
+        .text > :is(.adplacr, .adplacr-align) {
+            max-width: none;
+            margin-inline: calc(-1 * var(--gut));
+            overflow-x: clip;
+        }
     }
     .ad-top {
         padding-top: 14px;

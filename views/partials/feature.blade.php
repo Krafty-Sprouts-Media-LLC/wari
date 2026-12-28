@@ -20,7 +20,7 @@
         @elseif ($signed ?? false)
             <p class="credit">@if ($item->authors !== [])<span>@include('theme::partials.authors', ['authors' => $item->authors, 'plain' => true])</span>@endif <time datetime="{{ $item->published->format(DATE_ATOM) }}">{{ $item->publishedText }}</time></p>
         @else
-            <span class="go" aria-hidden="true">{{ __('Read the story') }}</span>
+            <span class="go" aria-hidden="true">{{ __('Read the article') }}</span>
         @endif
     </div>
 </article>

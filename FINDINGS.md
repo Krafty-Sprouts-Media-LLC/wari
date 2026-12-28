@@ -19,6 +19,7 @@ What Wari needed from Teme and didn't find, and what it does until that changes.
 | [teme#1905](https://github.com/temecms/teme/issues/1905) | A card in a region can't be hidden and kept, only removed | Nothing. The owner removes it and builds it again | |
 | [teme#1904](https://github.com/temecms/teme/issues/1904) | An article is given its writer's name, bio and picture but not their role | The box about a writer shows no role | `views/partials/author-box.blade.php` |
 | [teme#1903](https://github.com/temecms/teme/issues/1903) | Nobody but the person themself can set their role or picture, not even an administrator | Shows initials, and lists people with no role as writers | `views/partials/people.blade.php` |
+| [adplacr#4](https://github.com/Krafty-Sprouts-Media-LLC/adplacr/issues/4), in the Ad Placr plugin | An ad wider than the article's text makes the page slide sideways on small phones | Gives ads in an article the whole width of the screen, and cuts what is wider still | `assets/css/theme.css` |
 
 ## Good to know
 

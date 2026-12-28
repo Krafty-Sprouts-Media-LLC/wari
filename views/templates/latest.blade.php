@@ -20,7 +20,7 @@
             default => $page->feed->items,
         };
         $number = $page->feed->pagination->current;
-        $title = $isFront ? __('Latest stories') : ($page->feed->subject?->title ?? __('Latest stories'));
+        $title = $isFront ? __('Latest articles') : ($page->feed->subject?->title ?? __('Latest articles'));
     @endphp
     @if (! $isFront)
         <header class="story-head">@include('theme::partials.crumbs', ['crumbs' => $page->breadcrumbs])<h1 class="title">{{ $title }}@if ($number > 1)<span class="of">{{ __('Page :number', ['number' => $number]) }}</span>@endif</h1></header>
