@@ -1,15 +1,12 @@
-{{-- About each of an article's authors who has written a bio, given $authors: their picture or initials, their name and their words. --}}
+{{-- About each of an article's authors who has written a bio, given $authors: their picture or initials, their name, how their bio starts and a link to their page. --}}
 @foreach ($authors as $author)
-    @if (($author->bio ?? '') !== '')
+    @if (trim((string) ($author->bio ?? '')) !== '')
         <section class="author" aria-labelledby="author-{{ $loop->index }}">
-            @if ($author->picture !== null)
-                <img src="{{ $author->picture['url'] }}" alt="" width="64" height="64" loading="lazy">
-            @else
-                @include('theme::partials.initials', ['name' => $author->name])
-            @endif
-            <div>
-                <h2 id="author-{{ $loop->index }}">@if ($author->url !== '')<a href="{{ $author->url }}">{{ $author->name }}</a>@else{{ $author->name }}@endif</h2>
-                <p>{{ $author->bio }}</p>
+            @include('theme::partials.face', ['person' => $author])
+            <h2 id="author-{{ $loop->index }}">@if ($author->url !== '')<a href="{{ $author->url }}">{{ $author->name }}</a>@else{{ $author->name }}@endif</h2>
+            <div class="author-words">
+                @include('theme::partials.bio', ['bio' => $author->bio, 'most' => 240])
+                @if ($author->url !== '')<a class="more-from" href="{{ $author->url }}">{{ __('More from :name', ['name' => $author->name]) }}</a>@endif
             </div>
         </section>
     @endif

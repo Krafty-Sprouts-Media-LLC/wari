@@ -85,6 +85,14 @@ $app->booted(function ($app) use ($path): void {
         return match ($request->query('show')) {
             'locked' => $draw('protected', $locked),
             'wrong' => $draw('protected', $locked->withError('That password isn’t right. Try again.')),
+            'team' => (function () use ($request): object {
+                App\Http\Site\PublicPage::start($request);
+                $about = App\Domain\Contents\Models\Content::query()->where('type', 'page')->where('status', 'published')->firstOrFail();
+                $view = app(App\Domain\Site\ArticleViews::class)->published($about);
+                $words = (fn () => new self(...array_intersect_key(['title' => 'Team', 'standfirst' => null, 'bodyHtml' => isset($_GET['empty']) ? '<p></p>' : '<p>A sample line, to see where a page’s own words go.</p>'] + get_object_vars($this), array_flip(array_column((new ReflectionMethod($this, '__construct'))->getParameters(), 'name')))))->call($view);
+
+                return App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent('single', type: 'page', template: 'team'), $words);
+            })(),
             'error' => App\Http\Site\PublicPage::error(new Symfony\Component\HttpKernel\Exception\HttpException(503)),
             'refused' => $refused(),
             'older' => (function () use ($draw): object {
@@ -105,6 +113,14 @@ $app->booted(function ($app) use ($path): void {
         $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
         if (isset($_GET['sample'])) {
             $view->with('authors', array_map(fn (object $one): object => $change($one, ['bio' => 'A sample bio, to see how a writer’s own words sit under their name at the end of an article.']), $view->getData()['authors']));
+        }
+    });
+    // The Team page at ?show=team: &sample gives everyone a bio and the first two a role, &sample=plain gives no roles.
+    Illuminate\Support\Facades\View::composer('theme::partials.people', function ($view): void {
+        $change = fn (object $of, array $new): object => (fn () => new self(...$new + get_object_vars($this)))->call($of);
+        if (isset($_GET['sample'])) {
+            $bios = ['A short sample bio.', 'A sample bio in two sentences, to see where it stops. The second one is long enough that it does not fit in a small space beside the others, so it is left out there and shown where there is room.', 'A sample bio that is one long sentence with no full stop until well past the space it has, so it has to stop at a word and not in the middle of one, whatever the width of the page', 'Hello. I write about homes and gardens, and you can read more at https://example.com/a-very-long-address/that-does-not-break/'];
+            $view->with('writers', array_map(fn (object $one, int $n): object => $change($one, ['person' => $change($one->person, ['bio' => $bios[$n % 4]]), 'role' => $n < 2 && $_GET['sample'] !== 'plain' ? 'A sample role' : null]), $view->getData()['writers'], array_keys($view->getData()['writers'])));
         }
     });
     // ?updated=8 shows an article as last changed that many days after it was published.

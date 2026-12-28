@@ -18,7 +18,7 @@
             <div>
                 <h1 class="title">{{ $writer->title }}</h1>
                 @if (($writer->role ?? '') !== '')<p class="role">{{ $writer->role }}</p>@endif
-                @if ($first && ($writer->description ?? '') !== '')<p class="about">{{ $writer->description }}</p>@endif
+                @if ($first && ($writer->description ?? '') !== '')<p class="about">{!! preg_replace('#\bhttps?://[^\s<]*[^\s<.,;:!?)]#iu', '<a href="$0" rel="nofollow noopener">$0</a>', e($writer->description)) !!}</p>@endif
                 @if ($first && ($writer->coverage ?? '') !== '')<p class="about">{{ $writer->coverage }}</p>@endif
                 @if ($writer->links !== [])
                     <ul class="topics">@foreach ($writer->links as $link)<li><a href="{{ $link->url }}" rel="me noopener">{{ $link->label }}</a></li>@endforeach</ul>

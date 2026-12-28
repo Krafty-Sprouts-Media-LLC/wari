@@ -69,6 +69,7 @@ Nothing.
 - **A search with no matches** has no "Popular right now", because Teme counts no reads and gives a search no other stories.
 - **Each kind of list has its own shape**, from 0.2.0: a section opens with three stories, a topic with one, a tag is read down, and dates are grouped. A content type's own page looks like a section's. The design is in `design/archive/`.
 - **On a tag's page the ad for lists comes after the list**, not in the middle as in the design: beside the right column it would be cut.
+- **The Team page and the box about a writer** are designed in `design/writers/`, from 0.3.0. A person's role decides whether they are team or writer, because Teme doesn't say who is staff. The box can't show a role: Teme gives it to the Team page only (`FINDINGS.md`).
 - **A section page with a block for each topic** is designed (`design/archive/section-topics.html`) and waits for [teme#1888](https://github.com/temecms/teme/issues/1888).
 - **A page used as the front page** is followed by the front page's blocks.
 - **The comment form is Teme's own**, only styled, so its order (comment first, then name and email) and its words follow Teme.

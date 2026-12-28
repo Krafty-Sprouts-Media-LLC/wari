@@ -65,6 +65,18 @@ Nothing to set up: the page follows what the list is about.
 | A year or a month | Grouped by month, or by day |
 | Page 2 onwards | A short list with small pictures |
 
+## A Team page
+
+Make a page, choose **Team** as its template and publish it. What you type on the page shows first, then the people whose stories are published, with the most stories first:
+
+- **With a role in their profile**, they are part of the team and shown large.
+- **Without one**, they are in the list of writers.
+- **With no bio**, they aren't shown.
+
+Each person sets their own role and picture, under **Your account › Profile**: Teme lets nobody else do it for them.
+
+It needs Teme 3.1 or newer.
+
 ## Setting up the front page
 
 The first story is the newest one you pinned, and the next three pinned are the editor's picks. With nothing pinned, the newest stories are used.

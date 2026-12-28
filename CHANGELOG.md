@@ -2,6 +2,12 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.3.0 - 28/12/2026
+
+- **A Team layout for pages.** Choose Team as a page's template and it lists the people who write for the site: those with a role in their profile first and large, then the other writers. Only people who have written a bio are shown. This needs Teme 3.1.
+- **A better box about the writer** at the end of an article. It shows how the bio starts and links to the writer's page. On phones the bio takes the full width instead of a narrow column.
+- Web addresses in a bio can be clicked on the writer's own page.
+
 ## 0.2.0 - 28/12/2026
 
 Each kind of list now has a page of its own. Before, they were nearly the same page.
